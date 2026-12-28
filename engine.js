@@ -2,8 +2,8 @@
 const ROOT=new URL('assets/',self.location.href).href;
 const ORT=ROOT+'runtime/';
 const PH=ORT;
-const CACHE='sprAAk-selfhost-v1';
-let session, config, current, runtime=false, phData, phWasm;
+const CACHE='sprAAk-selfhost-v2';
+let session, config, current, speakerId=0, runtime=false, phData, phWasm;
 const send=(kind,data={})=>postMessage({kind,...data});
 async function fetchAsset(url, persistent=true){
   let cache;
@@ -19,12 +19,18 @@ async function fetchAsset(url, persistent=true){
   if(cache)try{await cache.put(url,new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}));}catch(e){send('progress',{message:'Cache niet beschikbaar: '+e.message});}
   return bytes.buffer;
 }
-function voicePath(id){if(!/^(nl_BE-(rdh|flemishguy|nathalie)|nl_NL-(pim|ronnie|alex))-medium$/.test(id))throw Error('Onbekende stem');return ROOT+'voices/'+id+'.onnx';}
+function parseVoice(id){
+  const m=/^nl_NL-mls-medium:(0|[1-9]\d?)$/.exec(id);
+  if(m&&Number(m[1])<52)return {model:'nl_NL-mls-medium',speaker:Number(m[1])};
+  if(/^(nl_BE-(rdh|flemishguy|nathalie)|nl_NL-(pim|ronnie|alex))-medium$/.test(id))return {model:id,speaker:0};
+  throw Error('Onbekende stem');
+}
+function voicePath(model){return ROOT+'voices/'+model+'.onnx';}
 async function loadModel(path){
   const res=await fetch(path+'.parts.json',{cache:'no-cache'});
   if(!res.ok)throw Error('Stem ontbreekt op sprAAk. Voer eerst Setup-sprAAk.ps1 uit en upload de map assets.');
   const info=await res.json();
-  if(!Array.isArray(info.parts)||!info.parts.length||info.parts.length>16||!Number.isInteger(info.bytes)||info.bytes>100000000)throw Error('Ongeldige stemindex.');
+  if(!Array.isArray(info.parts)||!info.parts.length||info.parts.length>32||!Number.isInteger(info.bytes)||info.bytes>100000000)throw Error('Ongeldige stemindex.');
   const model=new Uint8Array(info.bytes);let pos=0;
   for(let i=0;i<info.parts.length;i++){
     const expected=path.split('/').pop()+'.part'+i;
@@ -35,7 +41,8 @@ async function loadModel(path){
   return model.buffer;
 }
 async function load(id){
-  if(current===id&&session)return {reused:true};
+  const voice=parseVoice(id);
+  if(current===voice.model&&session){speakerId=voice.speaker;return {reused:true};}
   if(!runtime){
     send('progress',{message:'WASM-spraakmotor laden…'});
     try{importScripts(ORT+'ort.min.js',PH+'piper_phonemize.js');}catch(e){throw Error('Lokale spraakbestanden ontbreken. Voer Setup-sprAAk.ps1 uit en upload assets. '+e.message);}
@@ -44,12 +51,13 @@ async function load(id){
     runtime=true;
   }
   if(session){await session.release();session=null;current=null;}
-  const path=voicePath(id);
+  const path=voicePath(voice.model);
   const [meta,model]=await Promise.all([fetchAsset(path+'.json'),loadModel(path)]);
   config=JSON.parse(new TextDecoder().decode(meta));
   send('progress',{message:'ONNX-model initialiseren…'});
   session=await ort.InferenceSession.create(model,{executionProviders:['wasm']});
-  current=id;return {reused:false};
+  if(voice.speaker>=config.num_speakers)throw Error('Spreker ontbreekt in het model.');
+  current=voice.model;speakerId=voice.speaker;return {reused:false};
 }
 async function phonemize(text){
   const outputs=[];let errors=[];
@@ -77,7 +85,7 @@ async function speak(text,rate,ipa){
     if(!ids?.length)continue;
     const inputs={input:new ort.Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(ids.length)),[1]),
       scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale,config.inference.length_scale/rate,config.inference.noise_w),[3])};
-    if(session.inputNames.includes('sid'))inputs.sid=new ort.Tensor('int64',BigInt64Array.of(BigInt(config.default_speaker_id||0)),[1]);
+    if(session.inputNames.includes('sid'))inputs.sid=new ort.Tensor('int64',BigInt64Array.of(BigInt(speakerId)),[1]);
     const result=await session.run(inputs);parts.push(Float32Array.from(result[session.outputNames[0]].data));
   }
   if(!parts.length)throw Error('Geen audio gegenereerd.');
@@ -88,7 +96,9 @@ self.onmessage=async({data})=>{
   const {id,action,voice,text,rate,ipa}=data;
   try{
     if(action==='load'){const result=await load(voice);send('done',{id,...result});}
-    else if(action==='speak'){const {samples,sampleRate}=await speak(text,rate,ipa);postMessage({kind:'done',id,samples,sampleRate},[samples.buffer]);}
+    else if(action==='speak'){
+      if(voice){const v=parseVoice(voice);if(v.model!==current)throw Error('Laad eerst de gekozen stem.');speakerId=v.speaker;}
+      const {samples,sampleRate}=await speak(text,rate,ipa);postMessage({kind:'done',id,samples,sampleRate},[samples.buffer]);}
     else throw Error('Onbekende opdracht');
   }catch(e){send('error',{id,message:e?.message||String(e)});}
 };

@@ -15,6 +15,7 @@ $models = @{
  'nl_NL-pim-medium'='nl_NL/pim/medium/'
  'nl_NL-ronnie-medium'='nl_NL/ronnie/medium/'
  'nl_NL-alex-medium'='nl_NL/alex/medium/'
+ 'nl_NL-mls-medium'='nl_NL/mls/medium/'
 }
 function Download-File($url,$path){
  Write-Host "Ophalen: $url"
@@ -36,7 +37,7 @@ foreach($id in $models.Keys){
   Download-File $url $tmp
   $stream=[System.IO.File]::OpenRead($tmp)
   try {
-   $size=$stream.Length; $parts=@();$buf=New-Object byte[] (16*1024*1024);$i=0
+   $size=$stream.Length; $parts=@();$buf=New-Object byte[] (4000000);$i=0
    while($stream.Position -lt $size){
     $offset=0
     while($offset -lt $buf.Length){$n=$stream.Read($buf,$offset,$buf.Length-$offset);if($n -eq 0){break};$offset+=$n}
@@ -49,5 +50,5 @@ foreach($id in $models.Keys){
   @{bytes=$size;parts=$parts}|ConvertTo-Json -Compress|Set-Content -Encoding ASCII (Join-Path $voices ($id+'.onnx.parts.json'))
  }finally{if(Test-Path $tmp){Remove-Item $tmp -Force}}
 }
-@{version=1;voices=@($models.Keys)}|ConvertTo-Json -Compress|Set-Content -Encoding ASCII (Join-Path $assets 'installatie.json')
+@{version=1;voices=@($models.Keys);speakerCount=58}|ConvertTo-Json -Compress|Set-Content -Encoding ASCII (Join-Path $assets 'installatie.json')
 Write-Host 'Klaar. Upload de volledige map assets en de overige websitebestanden naar sprAAk.'

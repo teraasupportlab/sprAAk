@@ -9,7 +9,8 @@
     'nl_BE-nathalie-medium':'Nathalie · Vlaams',
     'nl_NL-pim-medium':'Pim · Nederlands',
     'nl_NL-ronnie-medium':'Ronnie · Nederlands',
-    'nl_NL-alex-medium':'Alex · Nederlands'
+    'nl_NL-alex-medium':'Alex · Nederlands',
+    ...Object.fromEntries(Array.from({length:52},(_,i)=>['nl_NL-mls-medium:'+i,'MLS '+String(i+1).padStart(2,'0')+' · Nederlands']))
   });
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   let profilePromise;
@@ -49,7 +50,7 @@
     ensureWorker(){
       if(this.worker)return this.worker;
       if(base.origin!==location.origin)throw Error('sprAAk moet op hetzelfde domein staan als deze website.');
-      const worker=new Worker(new URL('engine.js',base));this.worker=worker;
+      const worker=new Worker(new URL('engine.js?v=2',base));this.worker=worker;
       worker.onmessage=({data})=>{if(data.kind==='progress'){try{this.progress?.(data.message);}catch{}return;}
         const p=this.pending.get(data.id);if(!p)return;this.pending.delete(data.id);clearTimeout(p.timer);data.kind==='error'?p.reject(Error(data.message)):p.resolve(data);};
       worker.onerror=e=>this.killWorker(e.message||'WASM-worker fout');

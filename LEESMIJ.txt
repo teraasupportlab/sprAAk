@@ -1,75 +1,56 @@
-sprAAk v1 — centrale lokale Piper-spraakvoorziening
-==================================================
+sprAAk v2 — MLS-stemmentest, uitbreiding voor de bestaande website
+================================================================
+Deze update bevat UITSLUITEND nieuwe en gewijzigde bestanden. De zes eerder
+geplaatste stemmen en alle runtimebestanden blijven staan.
+
 PLAATSEN
-Pak deze ZIP uit. Upload de INHOUD van de map sprAAk naar de hoofdmap van
-https://github.com/teraasupportlab/sprAAk (eigen repository).
-Behoud de mappen assets en brabans. Gebruik GitHub Pages vanaf main / root.
-De complete ZIP bevat alle runtimebestanden en zes stemmodellen.
-De optionele Setup-sprAAk.ps1 is alleen voor herstel of voor een lichte ZIP
-zonder modellen: voer die eerst uit op Windows en upload daarna assets.
-Alle modeldelen zijn maximaal 16 MiB, geschikt voor GitHub-webupload.
-Upload eventueel per submap/batch, zodat de structuur behouden blijft.
+1. Pak de ZIP uit. Upload de bestanden in de hoofdmap naar sprAAk/main.
+2. Upload assets/voices/ naar de bestaande map assets/voices/:
+   20 modeldelen (part0 t/m part19) en 2 JSON-bestanden.
+   De grootste bestanden zijn exact 4.000.000 bytes (4 MB).
+   Upload eventueel drie of vier modeldelen per keer.
+3. Upload ook beide bestanden in assets/licenses/, assets/installatie.json,
+   brabans/app.js en de drie nieuwe bestanden in stemmentest/.
+4. Wacht tot GitHub Pages gereed is, open de site en ververs met Ctrl+F5.
+   Als een oude browsercache problemen geeft: Stemstudio > Stemcache wissen.
+   Je robotprofielen en beoordelingen blijven behouden.
 
-Open na publicatie: https://teraasupportlab.github.io/sprAAk/
-De Brabantse uitspraaktest: https://teraasupportlab.github.io/sprAAk/brabans/
+https://teraasupportlab.github.io/sprAAk/
+https://teraasupportlab.github.io/sprAAk/stemmentest/
 
-GEEN EXTERNE API TIJDENS GEBRUIK
-De applicatie, Piper-fonemizer, ONNX Runtime, WASM en alle modellen staan op
-jouw eigen GitHub Pages-domein. De student hoeft niets te installeren.
-De eerste keer wordt het gekozen model (ca. 61 MiB) via jouw site opgehaald.
-Daarna bewaart Cache Storage de modeldelen waar mogelijk. Alle projecten
-op dezelfde origin en in dezelfde opslagcontext delen die cache.
-Een nieuwe browser, privévenster of gepartitioneerde iframe-opslag kan een
-aparte cache hebben. Browsers kunnen opslag wissen.
+STEMMEN KIEZEN
+In de nieuwe stemmentest staan 52 sprekers uit het Nederlandse MLS-model.
+Klik een nummer aan en beluister de instelbare testtekst. Bij eerste gebruik
+wordt het gedeelde model (76,6 MB) opgehaald; wisselen tussen de 52 stemmen
+hergebruikt dezelfde geladen ONNX-sessie. Beoordeel, kies tempo en noteer een
+robotnaam of karakter. De beoordelingen worden lokaal bewaard. Exporteer
+ze als JSON voor een back-up of om met Peter te delen.
 
-PROFIELEN
-Acht voorlopige robotprofielen zijn ingesteld, met zes stemmen:
-RDH, Flemishguy, Nathalie, Pim, Ronnie, Alex. Dit zijn voorstelstemmen,
-nog niet door Peter goedgekeurd. De beheermodule kan stem, tempo en
-uitspraakregels instellen. Opslaan bewaart in lokale browseropslag.
-Om een wijziging bij alle leerlingen te publiceren: exporteer profiles.json
-en vervang alleen dat bestand in de hoofdmap van sprAAk.
-Andere apparaten zonder eigen lokale override lezen de nieuwe profielen.
-Verwijder lokale overrides met Standaardprofielen als een publicatie niet
-zichtbaar is. De BrAAbans-test heeft eigen lokale goedkeuringen en export;
-nog geen automatische omzetting naar een robotprofiel.
+De Stemstudio heeft nu 58 stemopties (6 bestaande + 52 MLS). Eerder opgeslagen
+profielen blijven werken. Goedgekeurde en afgekeurde MLS-stemmen worden
+respectievelijk met ✓ en × gemarkeerd in de stemkeuze op dit apparaat.
+Selecteer een robot, kies een MLS-stem en sla het profiel op. Exporteer
+profiles.json en upload het naar GitHub als je de robotprofielen voor alle
+gebruikers wilt publiceren.
 
-HERGEBRUIK OP ANDERE PROJECTEN
-Neem precies dit script op in een HTML-pagina op teraasupportlab.github.io:
+API EN HERGEBRUIK
+<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=2"></script>
+Gebruik in een klikhandler:
+await SprAAk.speak('Welkom bij Ter AA!', {voice:'nl_NL-mls-medium:0'});
+De cijfers 0 t/m 51 corresponderen met MLS 01 t/m 52 in de interface.
+Bestaande profielen en stem-ID's blijven ongewijzigd. De scripts blijven op
+hetzelfde domein. Er wordt geen externe spraak-API gebruikt.
 
-<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js"></script>
-<button id="spraak">Praat</button>
-<script>
-document.getElementById('spraak').onclick = async () => {
-  try {
-    await SprAAk.speak('Welkom bij Ter AA!', {profile:'haarrie'});
-  } catch (e) { console.error(e); }
-};
-</script>
+CACHE EN HERSTEL
+De nieuwe cacheversie voorkomt dat oude modeldelen van vóór de 4 MB-splitsing
+worden gemengd met de nieuwe bestanden. Het eerste gebruik kan daarom
+opnieuw downloaden. Cache Storage kan door de browser worden gewist.
+Setup-sprAAk.ps1 is alleen voor herstel: het haalt de zeven modellen op en
+splitst ze in maximaal 4.000.000 bytes. Het is niet nodig voor dit ZIP-bestand.
 
-Voor sAArtje: {profile:'saartje'}, mAArtin: {profile:'maartin'}.
-Bij een klik kun je ook preload gebruiken:
-await SprAAk.preload({profile:'haarrie'});
-await SprAAk.speak('Skôn!', {voice:'nl_BE-rdh-medium',rate:0.9});
-SprAAk.stop(); // stopt afspelen/actieve generatie
-De API werkt binnen dezelfde origin als sprAAk vanwege browser-workerregels.
-Begin audio altijd vanuit een gebruikersactie, zoals klikken of tikken.
-Max. 500 teksttekens per aanroep; meerdere aanroepen worden in een wachtrij
-uitgevoerd. onProgress(message) en onStart(result) zijn optionele callbacks.
-De uitkomst bevat voice, loadMs, generateMs, responseMs, duration, pronunciation.
-Geen externe spraakdienst; tekst wordt lokaal gefonemiseerd en gegenereerd.
-
-LICENTIES EN BRONNEN
-Zie assets/licenses/BRONNEN.txt en meegeleverde modelkaarten.
-De software en modellen zijn open source/open data van derden; hun licenties
-blijven gelden bij verspreiding. Controleer vooral de broncodeverplichtingen
-van eSpeak NG voordat je de runtime publiek herverdeelt.
-
-TEST
-De zes werkelijke ONNX-modellen zijn getest met Piper WASM en de lokale
-modeldeelstructuur via een Node VM-harnas. Voor browser-API's is een
-gesimuleerde fetch/cache/Worker/AudioContext gebruikt. Alle stemmen hebben
-niet-stille samples gegenereerd. Ook hergebruik van modeldelen, profielopslag,
-uitspraakvervanging en stemwissel zijn getest. Een echte desktop-/mobiele
-browser en GitHub Pages moeten nog op de gepubliceerde site worden getest.
-De DOM/UI is niet in een echte browser gerenderd in deze omgeving.
+BRONNEN
+Piper MLS-model: https://huggingface.co/rhasspy/piper-voices/tree/6992629d6fdfcf57cbf19cae34e747a532a390f6/nl/nl_NL/mls/medium
+Modelcard: assets/licenses/nl_NL-mls-medium-MODEL_CARD.txt
+Trainingsdata: Multilingual LibriSpeech (MLS), Nederlands; OpenSLR 94;
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Modelrepository: MIT. Behoud de bronvermeldingen en bestaande licenties.
