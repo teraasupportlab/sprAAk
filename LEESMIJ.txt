@@ -1,0 +1,75 @@
+sprAAk v1 — centrale lokale Piper-spraakvoorziening
+==================================================
+PLAATSEN
+Pak deze ZIP uit. Upload de INHOUD van de map sprAAk naar de hoofdmap van
+https://github.com/teraasupportlab/sprAAk (eigen repository).
+Behoud de mappen assets en brabans. Gebruik GitHub Pages vanaf main / root.
+De complete ZIP bevat alle runtimebestanden en zes stemmodellen.
+De optionele Setup-sprAAk.ps1 is alleen voor herstel of voor een lichte ZIP
+zonder modellen: voer die eerst uit op Windows en upload daarna assets.
+Alle modeldelen zijn maximaal 16 MiB, geschikt voor GitHub-webupload.
+Upload eventueel per submap/batch, zodat de structuur behouden blijft.
+
+Open na publicatie: https://teraasupportlab.github.io/sprAAk/
+De Brabantse uitspraaktest: https://teraasupportlab.github.io/sprAAk/brabans/
+
+GEEN EXTERNE API TIJDENS GEBRUIK
+De applicatie, Piper-fonemizer, ONNX Runtime, WASM en alle modellen staan op
+jouw eigen GitHub Pages-domein. De student hoeft niets te installeren.
+De eerste keer wordt het gekozen model (ca. 61 MiB) via jouw site opgehaald.
+Daarna bewaart Cache Storage de modeldelen waar mogelijk. Alle projecten
+op dezelfde origin en in dezelfde opslagcontext delen die cache.
+Een nieuwe browser, privévenster of gepartitioneerde iframe-opslag kan een
+aparte cache hebben. Browsers kunnen opslag wissen.
+
+PROFIELEN
+Acht voorlopige robotprofielen zijn ingesteld, met zes stemmen:
+RDH, Flemishguy, Nathalie, Pim, Ronnie, Alex. Dit zijn voorstelstemmen,
+nog niet door Peter goedgekeurd. De beheermodule kan stem, tempo en
+uitspraakregels instellen. Opslaan bewaart in lokale browseropslag.
+Om een wijziging bij alle leerlingen te publiceren: exporteer profiles.json
+en vervang alleen dat bestand in de hoofdmap van sprAAk.
+Andere apparaten zonder eigen lokale override lezen de nieuwe profielen.
+Verwijder lokale overrides met Standaardprofielen als een publicatie niet
+zichtbaar is. De BrAAbans-test heeft eigen lokale goedkeuringen en export;
+nog geen automatische omzetting naar een robotprofiel.
+
+HERGEBRUIK OP ANDERE PROJECTEN
+Neem precies dit script op in een HTML-pagina op teraasupportlab.github.io:
+
+<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js"></script>
+<button id="spraak">Praat</button>
+<script>
+document.getElementById('spraak').onclick = async () => {
+  try {
+    await SprAAk.speak('Welkom bij Ter AA!', {profile:'haarrie'});
+  } catch (e) { console.error(e); }
+};
+</script>
+
+Voor sAArtje: {profile:'saartje'}, mAArtin: {profile:'maartin'}.
+Bij een klik kun je ook preload gebruiken:
+await SprAAk.preload({profile:'haarrie'});
+await SprAAk.speak('Skôn!', {voice:'nl_BE-rdh-medium',rate:0.9});
+SprAAk.stop(); // stopt afspelen/actieve generatie
+De API werkt binnen dezelfde origin als sprAAk vanwege browser-workerregels.
+Begin audio altijd vanuit een gebruikersactie, zoals klikken of tikken.
+Max. 500 teksttekens per aanroep; meerdere aanroepen worden in een wachtrij
+uitgevoerd. onProgress(message) en onStart(result) zijn optionele callbacks.
+De uitkomst bevat voice, loadMs, generateMs, responseMs, duration, pronunciation.
+Geen externe spraakdienst; tekst wordt lokaal gefonemiseerd en gegenereerd.
+
+LICENTIES EN BRONNEN
+Zie assets/licenses/BRONNEN.txt en meegeleverde modelkaarten.
+De software en modellen zijn open source/open data van derden; hun licenties
+blijven gelden bij verspreiding. Controleer vooral de broncodeverplichtingen
+van eSpeak NG voordat je de runtime publiek herverdeelt.
+
+TEST
+De zes werkelijke ONNX-modellen zijn getest met Piper WASM en de lokale
+modeldeelstructuur via een Node VM-harnas. Voor browser-API's is een
+gesimuleerde fetch/cache/Worker/AudioContext gebruikt. Alle stemmen hebben
+niet-stille samples gegenereerd. Ook hergebruik van modeldelen, profielopslag,
+uitspraakvervanging en stemwissel zijn getest. Een echte desktop-/mobiele
+browser en GitHub Pages moeten nog op de gepubliceerde site worden getest.
+De DOM/UI is niet in een echte browser gerenderd in deze omgeving.

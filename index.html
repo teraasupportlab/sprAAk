@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sprAAk · Stemstudio</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><div class="brand">spr<span>AA</span>k <small>Stemstudio</small></div><a href="brabans/">BrAAbans-test ↗</a></header>
+<div id="assetStatus" role="status">Lokale bestanden controleren…</div>
+<div class="layout"><aside><div class="asidehead"><strong>Robotprofielen</strong><button id="new" title="Profiel toevoegen">＋</button></div><div id="profiles"></div><button id="import" class="outline">Importeer profielen</button><input id="importFile" type="file" accept=".json,application/json" hidden></aside>
+<section class="panel"><div class="row"><label>Robot<input id="name" maxlength="80"></label><label>Project<input id="project" maxlength="100"></label></div>
+<div class="row"><label>Stem<select id="voice"></select></label><label>Tempo <output id="rateVal">1,00×</output><input id="rate" type="range" min=".65" max="1.35" step=".05" value="1"></label></div>
+<label>Uitspraakregels <small>één regel per woord of zin: schrijfwijze = uitspraak</small><textarea id="rules" rows="3" placeholder="skôn = skon"></textarea></label>
+<label>Testtekst<textarea id="testText" rows="2" maxlength="500">Hallo! Welkom bij Ter AA. Ik help je vandaag graag verder.</textarea></label>
+<div class="actions"><button id="load">Stem laden</button><button id="play" class="primary">▶ Beluisteren</button><button id="stop">■ Stop</button><button id="save">Opslaan</button></div>
+<div class="metrics"><div><small>Laadtijd</small><strong id="loadTime">—</strong></div><div><small>Genereren</small><strong id="genTime">—</strong></div><div><small>Tot start audio</small><strong id="responseTime">—</strong></div></div>
+<div id="status" role="status" aria-live="polite">Kies een robotprofiel.</div></section></div>
+<footer><span id="cacheStatus">Modelcache controleren…</span><button id="export" class="outline">Exporteer profiles.json</button><button id="reset" class="outline">Standaardprofielen</button><button id="clear" class="outline">Stemcache wissen</button></footer>
+</main><script src="sprAAk.js"></script><script src="studio.js"></script></body></html>

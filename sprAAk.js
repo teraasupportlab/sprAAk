@@ -1,0 +1,100 @@
+/* Shared browser speech client. Load this script from sprAAk on the same origin. */
+(() => {
+  'use strict';
+  const base=new URL('./',document.currentScript.src);
+  const STORE='sprAAk-profielen-v1';
+  const voices=Object.freeze({
+    'nl_BE-rdh-medium':'RDH · Vlaams',
+    'nl_BE-flemishguy-medium':'Flemishguy · Vlaams',
+    'nl_BE-nathalie-medium':'Nathalie · Vlaams',
+    'nl_NL-pim-medium':'Pim · Nederlands',
+    'nl_NL-ronnie-medium':'Ronnie · Nederlands',
+    'nl_NL-alex-medium':'Alex · Nederlands'
+  });
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  let profilePromise;
+  const copy=obj=>JSON.parse(JSON.stringify(obj));
+  function validate(input){
+    if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Ongeldig profielbestand.');
+    const out=Object.create(null);
+    const entries=Object.entries(input);
+    if(!entries.length||entries.length>100)throw Error('Gebruik 1–100 profielen.');
+    for(const [key,p] of entries){
+      if(!/^[a-z0-9_-]{1,48}$/.test(key)||!p||typeof p!=='object'||!own(voices,p.voice))throw Error('Ongeldig profiel: '+key);
+      const rate=Number(p.rate);if(!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige snelheid: '+key);
+      const replacements=Object.create(null);
+      const rules=Object.entries(p.replacements||{});
+      if(rules.length>250)throw Error('Te veel uitspraakregels.');
+      for(const [from,to] of rules){if(!from.trim()||from.length>160||typeof to!=='string'||to.length>200||!to.trim())throw Error('Ongeldige uitspraakregel.');replacements[from]=to;}
+      out[key]={name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:p.voice,rate,replacements};
+    }
+    return out;
+  }
+  async function getProfiles(){
+    try{const local=localStorage.getItem(STORE);if(local)return copy(validate(JSON.parse(local)));}catch{}
+    profilePromise||=fetch(new URL('profiles.json',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Profielen ophalen mislukt.');return r.json()}).then(validate).catch(e=>{profilePromise=null;throw e;});
+    return copy(await profilePromise);
+  }
+  function saveProfiles(data){const checked=validate(data);localStorage.setItem(STORE,JSON.stringify(checked));return copy(checked);}
+  function resetProfiles(){localStorage.removeItem(STORE);profilePromise=null;}
+  const escapeRE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  function replaceWords(text,rules){
+    const keys=Object.keys(rules).sort((a,b)=>b.length-a.length);if(!keys.length)return text;
+    const rx=new RegExp('(^|[^\\p{L}\\p{N}])('+keys.map(escapeRE).join('|')+')(?=$|[^\\p{L}\\p{N}])','gu');
+    return text.replace(rx,(_,boundary,word)=>boundary+rules[word]);
+  }
+  class Client {
+    constructor(){this.worker=null;this.pending=new Map();this.serial=Promise.resolve();this.next=0;this.token=0;this.voice=null;this.audio=null;this.playback=null;this.progress=null;}
+    enqueue(fn){const token=this.token;const op=this.serial.then(()=>{if(token!==this.token)throw Error('Geannuleerd');return fn(token);});this.serial=op.catch(()=>{});return op;}
+    ensureWorker(){
+      if(this.worker)return this.worker;
+      if(base.origin!==location.origin)throw Error('sprAAk moet op hetzelfde domein staan als deze website.');
+      const worker=new Worker(new URL('engine.js',base));this.worker=worker;
+      worker.onmessage=({data})=>{if(data.kind==='progress'){try{this.progress?.(data.message);}catch{}return;}
+        const p=this.pending.get(data.id);if(!p)return;this.pending.delete(data.id);clearTimeout(p.timer);data.kind==='error'?p.reject(Error(data.message)):p.resolve(data);};
+      worker.onerror=e=>this.killWorker(e.message||'WASM-worker fout');
+      return worker;
+    }
+    killWorker(reason){this.worker?.terminate();this.worker=null;this.voice=null;for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(Error(reason));}this.pending.clear();}
+    call(action,args){return new Promise((resolve,reject)=>{const id=++this.next;let timer;try{const worker=this.ensureWorker();timer=setTimeout(()=>this.killWorker('Time-out bij laden/genereren.'),240000);this.pending.set(id,{resolve,reject,timer});worker.postMessage({id,action,...args});}catch(e){clearTimeout(timer);this.pending.delete(id);reject(e);}});}
+    async resolve(options){
+      const profiles=options.profile?await getProfiles():{};
+      if(options.profile&&!own(profiles,options.profile))throw Error('Onbekend profiel: '+options.profile);
+      const p=profiles[options.profile]||{};
+      const voice=options.voice||p.voice||'nl_BE-rdh-medium';
+      const rate=Number(options.rate??p.rate??1);
+      if(!own(voices,voice)||!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige stem/snelheid.');
+      return {voice,rate,replacements:options.replacements||p.replacements||{}};
+    }
+    async loadVoice(voice){if(this.voice===voice&&this.worker)return 0;const start=performance.now();try{await this.call('load',{voice});this.voice=voice;return performance.now()-start;}catch(e){this.voice=null;throw e;}}
+    preload(options={}){return this.enqueue(async token=>{try{this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');return {voice:p.voice,loadMs:await this.loadVoice(p.voice)};}finally{this.progress=null;}});}
+    speak(text,options={}){
+      text=String(text).trim();if(!text||text.length>500)return Promise.reject(Error('Gebruik 1–500 tekens per uiting.'));
+      const start=performance.now();
+      // Unlock during the click/tap, before asynchronous model loading.
+      let unlock;
+      try{this.audio ||=new (window.AudioContext||window.webkitAudioContext)();unlock=this.audio.resume();}catch(e){return Promise.reject(e);}
+      unlock.catch(()=>{});
+      return this.enqueue(async token=>{
+        try{
+          this.progress=options.onProgress;await unlock;if(token!==this.token)throw Error('Geannuleerd');
+          const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');
+          const pronunciation=options.ipa?text:replaceWords(text,p.replacements);
+          if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
+          const loadMs=await this.loadVoice(p.voice);if(token!==this.token)throw Error('Geannuleerd');
+          const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,ipa:!!options.ipa});if(token!==this.token)throw Error('Geannuleerd');
+          const generateMs=performance.now()-t;const buffer=this.audio.createBuffer(1,samples.length,sampleRate);buffer.copyToChannel(samples,0);
+          const source=this.audio.createBufferSource();source.buffer=buffer;source.connect(this.audio.destination);
+          const result={voice:p.voice,loadMs,generateMs,responseMs:0,duration:samples.length/sampleRate,pronunciation};
+          await new Promise((resolve,reject)=>{this.playback={source,reject};source.onended=()=>{this.playback=null;resolve();};
+            try{source.start();result.responseMs=performance.now()-start;try{options.onStart?.({...result});}catch{}}catch(e){this.playback=null;reject(e);}
+          });return result;
+        }finally{this.progress=null;}
+      });
+    }
+    stop(){this.token++;if(this.playback){const {source,reject}=this.playback;this.playback=null;source.onended=null;try{source.stop();}catch{}reject(Error('Geannuleerd'));}if(this.pending.size)this.killWorker('Geannuleerd');}
+  }
+  const main=new Client();
+  window.SprAAk=Object.freeze({voices,base:base.href,getProfiles,saveProfiles,resetProfiles,validateProfiles:validate,
+    create:()=>new Client(),speak:(...args)=>main.speak(...args),preload:(...args)=>main.preload(...args),stop:()=>main.stop()});
+})();

@@ -1,0 +1,9 @@
+wasm fetch https://teraasupportlab.github.io/sprAAk/assets/runtime/ort-wasm-simd.wasm
+nl_BE-rdh-medium load ms 1717 speech ms 443 duration 1.207437641723356 peak 0.5254561901092529
+nl_BE-flemishguy-medium load ms 849 speech ms 477 duration 1.7531065759637188 peak 0.15452948212623596
+nl_BE-nathalie-medium load ms 744 speech ms 453 duration 1.7763265306122449 peak 0.22288137674331665
+nl_NL-pim-medium load ms 728 speech ms 509 duration 1.9388662131519274 peak 0.6520693898200989
+nl_NL-ronnie-medium load ms 761 speech ms 447 duration 1.6950566893424037 peak 0.4606069326400757
+nl_NL-alex-medium load ms 746 speech ms 300 duration 1.0332879818594105 peak 0.5949361324310303
+Terugschakelen: alleen stemindex opgehaald, alle modeldelen uit cache; 6 echte stemmen geslaagd.
+Client: profiel laden, lokale opslag, uitspraakregels, worker-URL, stemwisseling, hergebruik, afspeelcallback en reset geslaagd. (Gesimuleerde browser-API.)
