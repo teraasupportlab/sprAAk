@@ -2,7 +2,7 @@ sprAAk — centrale koppeling met Ter AA-projecten
 =================================================
 Eenmalig op elke pagina die een robotstem moet gebruiken:
 
-<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=6"></script>
+<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=7"></script>
 <button id="spreek">Beluister</button>
 <script>
 document.getElementById('spreek').onclick = async function(){
@@ -30,7 +30,7 @@ en GitHub Pages-publicatie: open/ververs de andere projectpagina.
 
 Bestaande code met SprAAk.speak(tekst,{profile:...}) hoeft voor effecten
 niet verder te wijzigen, mits die de nieuwe sprAAk.js laadt. Verhoog een
-oude versie-query naar v=6 en gebruik published:true wanneer de pagina
+oude versie-query naar v=7 en gebruik published:true wanneer de pagina
 steeds het gepubliceerde profiel moet gebruiken.
 
 Veelvoorkomende bestaande profielcodes (controleer in de Audiostudio):
@@ -47,3 +47,5 @@ De koppeling werkt voor pagina's op hetzelfde GitHub Pages-domein
 teraasupportlab.github.io, ook bij verschillende repositories. Een ander
 domein vereist een aparte veilige hosting-/workeroplossing; dat is geen
 onderdeel van deze ZIP. Andere repositories zijn niet rechtstreeks aangepast.
+
+De code reporteraa is een alias voor de oude code retorteraa.

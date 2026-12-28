@@ -38,7 +38,8 @@
       const rules=Object.entries(p.replacements||{});
       if(rules.length>250)throw Error('Te veel uitspraakregels.');
       for(const [from,to] of rules){if(!from.trim()||from.length>160||typeof to!=='string'||to.length>200||!to.trim())throw Error('Ongeldige uitspraakregel.');replacements[from]=to;}
-      out[key]={name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:chosen,rate,...tuning(p),replacements};
+      const image=/^assets\/robots\/[a-z0-9_-]+\.webp$/.test(p.image||'')?p.image:'';
+      out[key]={image,approved:p.approved===true,...(p.approved===true&&typeof p.approvedAt==='string'?{approvedAt:p.approvedAt}:{}),name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:chosen,rate,...tuning(p),replacements};
     }
     return out;
   }
@@ -46,9 +47,26 @@
     profilePromise||=fetch(new URL('profiles.json',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Profielen ophalen mislukt.');return r.json()}).then(validate).catch(e=>{profilePromise=null;throw e;});
     return copy(await profilePromise);
   }
+  function voiceSignature(p){return JSON.stringify([p.voice,Number(p.rate),...Object.values(tuning(p)),Object.entries(p.replacements||{}).sort(([a],[b])=>a.localeCompare(b))]);}
+  function withApproval(previous,next,approve){
+    const same=previous&&voiceSignature(previous)===voiceSignature(next);
+    const approved=approve===undefined?!!(same&&previous.approved):approve===true;
+    const out={...next,approved};delete out.approvedAt;
+    if(approved)out.approvedAt=same&&previous.approvedAt||new Date().toISOString();
+    return out;
+  }
+  function mergeProfiles(published,local){
+    const merged={...published};
+    for(const [id,p] of Object.entries(local)){
+      const old=published[id];
+      merged[id]={...old,...p,image:p.image||old?.image||''};
+      if(id==='retorteraa'&&merged[id].name==='Reportage')merged[id].name='ReporterAA';
+    }
+    return validate(merged);
+  }
   async function getProfiles(){
-    try{const local=localStorage.getItem(STORE);if(local)return copy(validate(JSON.parse(local)));}catch{}
-    return getPublishedProfiles();
+    let local;try{const raw=localStorage.getItem(STORE);if(raw)local=validate(JSON.parse(raw));}catch{}
+    try{const published=await getPublishedProfiles();return local?copy(mergeProfiles(published,local)):published;}catch(e){if(local)return copy(local);throw e;}
   }
   function saveProfiles(data){const checked=validate(data);localStorage.setItem(STORE,JSON.stringify(checked));return copy(checked);}
   function resetProfiles(){localStorage.removeItem(STORE);profilePromise=null;}
@@ -73,9 +91,10 @@
     killWorker(reason){this.worker?.terminate();this.worker=null;this.voice=null;for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(Error(reason));}this.pending.clear();}
     call(action,args){return new Promise((resolve,reject)=>{const id=++this.next;let timer;try{const worker=this.ensureWorker();timer=setTimeout(()=>this.killWorker('Time-out bij laden/genereren.'),240000);this.pending.set(id,{resolve,reject,timer});worker.postMessage({id,action,...args});}catch(e){clearTimeout(timer);this.pending.delete(id);reject(e);}});}
     async resolve(options){
-      const profiles=options.profile?(options.published?await getPublishedProfiles():await getProfiles()):{};
-      if(options.profile&&!own(profiles,options.profile))throw Error('Onbekend profiel: '+options.profile);
-      const p=profiles[options.profile]||{};
+      const profile=options.profile==='reporteraa'?'retorteraa':options.profile;
+      const profiles=profile?(options.published?await getPublishedProfiles():await getProfiles()):{};
+      if(profile&&!own(profiles,profile))throw Error('Onbekend profiel: '+options.profile);
+      const p=profiles[profile]||{};
       const voice=options.voice||p.voice||'nl_BE-rdh-medium';
       const rate=Number(options.rate??p.rate??1);
       if(!own(voices,voice)||!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige stem/snelheid.');
@@ -123,6 +142,6 @@
     stop(){this.token++;if(this.playback){const {source,reject}=this.playback;this.playback=null;source.onended=null;try{source.stop();}catch{}reject(Error('Geannuleerd'));}if(this.pending.size)this.killWorker('Geannuleerd');}
   }
   const main=new Client();
-  window.SprAAk=Object.freeze({voices,effects,base:base.href,getProfiles,getPublishedProfiles,saveProfiles,resetProfiles,validateProfiles:validate,
+  window.SprAAk=Object.freeze({voices,effects,base:base.href,getProfiles,getPublishedProfiles,saveProfiles,resetProfiles,validateProfiles:validate,mergeProfiles,voiceSignature,withApproval,
     create:()=>new Client(),generate:(...args)=>main.generate(...args),speak:(...args)=>main.speak(...args),preload:(...args)=>main.preload(...args),stop:()=>main.stop()});
 })();

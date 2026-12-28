@@ -1,0 +1,29 @@
+sprAAk v2.5 — Chromium browsertests
+PASS profile save and real nasal speech
+PASS all six effects [{"effect":"clean","peak":0.5534449219703674,"duration":0.6965986394557823},{"effect":"nasal","peak":0.7592259645462036,"duration":0.7314285714285714},{"effect":"radio","peak":0.48384714126586914,"duration":0.7082086167800453},{"effect":"robot","peak":0.5713614225387573,"duration":0.6965986394557823},{"effect":"echo","peak":0.4795215427875519,"duration":1.1016326530612246},{"effect":"room","peak":0.595609724521637,"duration":0.9216326530612244}]
+PASS central profile from independent page and Stemstudio preservation
+PASS real robot speech added to montage
+PASS import, edits, split, duplicate, delete, silence, microphone
+PASS WAV export 312268
+PASS IndexedDB autosave
+PASS portable project save/open
+PASS BrAAbans unchanged, same-origin only, no JS exceptions
+
+PASS copy integration
+PASS published profiles separate from local edits
+PASS clip drag, track movement and trim
+PASS mobile width and no JS exceptions
+
+PASS six Piper voices through new effect engine [{"voice":"nl_BE-rdh-medium","peak":0.33781304955482483,"duration":0.592108843537415},{"voice":"nl_BE-flemishguy-medium","peak":0.14414887130260468,"duration":0.7662585034013606},{"voice":"nl_BE-nathalie-medium","peak":0.3398866057395935,"duration":1.1261678004535147},{"voice":"nl_NL-pim-medium","peak":0.5754133462905884,"duration":1.253877551020408},{"voice":"nl_NL-ronnie-medium","peak":0.6483170986175537,"duration":1.0681179138321995},{"voice":"nl_NL-alex-medium","peak":0.7487720251083374,"duration":0.6965986394557823}]
+PASS BrAAbans audible playback with old worker API
+
+Microfoon getest met een virtueel browserapparaat (geen fysieke microfoon).
+Werkelijke microfoontoegang vereist toestemming.
+De koppeling is getest op een onafhankelijke pagina binnen hetzelfde domein; de andere live GitHub-projecten zijn niet gewijzigd.
+Werking van de live site is pas na upload te controleren.
+
+V2.6 — actuele browserregressietest
+PASS 48 portraits; legacy profile merge; 1000x500
+PASS real Piper preview, approval, reload, search and filter
+PASS effect invalidates approval, new approval, export 48
+PASS mobile + 212 BrAAbans with 20 approvals; no JS errors
