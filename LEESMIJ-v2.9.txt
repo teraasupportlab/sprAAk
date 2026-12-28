@@ -1,0 +1,43 @@
+sprAAk v2.9 — twaalf effectstanden
+===================================
+Upload de uitgepakte bestanden naar de overeenkomstige mappen van sprAAk.
+Behoud alle bestaande assets, voices, profiles.json, brabans en montage.js.
+Deze update bevat de gecombineerde Stemstudio van v2.8 en de nieuwe effecten.
+Ververs met Ctrl+F5 na publicatie. Geen MP3 en geen nieuwe stemmodellen.
+
+Nieuw: Fluisterstem (effectsimulatie, geen echte fluister-TTS), Reus, Cartoon,
+Metaal, Dubbele stem en Megafoon. Alle effecten zijn instelbaar met effectsterkte,
+en worden opgeslagen in hetzelfde centrale robotprofiel. Beluisteren zonder
+effect blijft beschikbaar. Montage gebruikt dezelfde effectengine.
+
+Voor centrale koppelingen op andere sites gebruik zo nodig de actuele URL:
+https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=8
+Na goedkeuring: exporteer profiles.json en upload het in de hoofdmap van sprAAk.
+Oudere gecachete clients kennen de nieuwe effectcodes mogelijk nog niet.
+
+Technische browsertest: twaalf standen laten echte Piper-spraak genereren,
+alle effecten veranderen de samples, geen ongeldige waarden of clipping
+in de geteste tekst. Voorbeeldeffect opslaan, goedkeuren, herladen, intrekken
+bij wijziging, JSON exporteren en montagekeuze getest. Desktop getoetst op
+1920x1080, 1366x768, 1280x650; 48 robots tegelijk zichtbaar. Kleinere schermen
+kunnen scrollen. De luisterkwaliteit van de effecten kun je zelf beoordelen.
+
+ACCENTONDERZOEK — geen nieuw accent toegevoegd
+- Piper-catalogus: NL/BE, TR, ZH en andere taalmodellen; geen aantoonbaar
+  Nederlands accentmodel voor Turks of Mandarijn gevonden.
+- Proef: een Nederlandse zin via de bestaande fonetiser in NL, TR, CMN,
+  EN, DE, FR, ES en AR omgezet; alle acht IPA-reeksen konden via Alex
+  audio genereren. De alternatieve fonetisering veranderde echter Nederlandse
+  klanken en woorden. CMN en AR bevatten in deze proef Engelsachtige
+  uitspraak. Dit toont geen authentiek Nederlands accent aan.
+- Coqui XTTS-v2 en Chatterbox Multilingual ondersteunen Nederlands en
+  cross-language referentiestemmen. Dit zijn afzonderlijke modellen en
+  vereisen een geschikte, met toestemming gebruikte referentiestem en
+  een praktijktest. Chatterbox ONNX Q4 is volgens de modelkaart circa 790 MB.
+  Deze zwaardere modellen zijn niet lokaal geïnstalleerd of akoestisch getest.
+- Geen onbewezen accentopties toegevoegd aan de productieversie.
+Bronnen:
+https://github.com/rhasspy/piper/blob/master/VOICES.md
+https://docs.coqui.ai/en/stable/models/xtts.html
+https://huggingface.co/ResembleAI/chatterbox
+https://huggingface.co/Vocabook/chatterbox-multilingual-ONNX-q4

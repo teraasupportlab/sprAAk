@@ -14,7 +14,7 @@
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const fallbackVoice={haarrie:'nl_NL-alex-medium',saam:'nl_BE-nathalie-medium',aadje:'nl_NL-pim-medium',aadrie:'nl_NL-ronnie-medium',saartje:'nl_BE-nathalie-medium',maartin:'nl_NL-alex-medium',haarald:'nl_BE-flemishguy-medium',retorteraa:'nl_NL-pim-medium'};
   const removed=/^(?:nl_NL-mls-medium:(?:[0-9]|[1-4][0-9]|5[01])|nl_NL-(?:dii|miro)-medium|kitten-nl-(?:sanne|fenna|daan|bram|joris))$/;
-  const effects=Object.freeze({clean:'Origineel',nasal:'Nasaal',radio:'Telefoon / radio',robot:'Robot',echo:'Echo',room:'Ruimtegalm'});
+  const effects=Object.freeze({clean:'Origineel',nasal:'Nasaal',radio:'Telefoon / radio',robot:'Robot',echo:'Echo',room:'Ruimtegalm',whisper:'Fluisterstem',giant:'Reus',cartoon:'Cartoon',metal:'Metaal',double:'Dubbele stem',megaphone:'Megafoon'});
   function tuning(p={}){
     const pitch=Number(p.pitch??0),volume=Number(p.volume??1),expression=p.expression??'normal';
     if(!Number.isFinite(pitch)||pitch< -6||pitch>6||!Number.isFinite(volume)||volume<.5||volume>1.5||!['calm','normal','expressive'].includes(expression))throw Error('Ongeldige steminstellingen.');
@@ -82,7 +82,7 @@
     ensureWorker(){
       if(this.worker)return this.worker;
       if(base.origin!==location.origin)throw Error('sprAAk moet op hetzelfde domein staan als deze website.');
-      const worker=new Worker(new URL('engine.js?v=6',base));this.worker=worker;
+      const worker=new Worker(new URL('engine.js?v=7',base));this.worker=worker;
       worker.onmessage=({data})=>{if(data.kind==='progress'){try{this.progress?.(data.message);}catch{}return;}
         const p=this.pending.get(data.id);if(!p)return;this.pending.delete(data.id);clearTimeout(p.timer);data.kind==='error'?p.reject(Error(data.message)):p.resolve(data);};
       worker.onerror=e=>this.killWorker(e.message||'WASM-worker fout');

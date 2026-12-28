@@ -1,6 +1,6 @@
 /* Piper ONNX inference in a dedicated classic worker. No browser speech fallback. */
 const ROOT=new URL('assets/',self.location.href).href;
-importScripts(new URL('audio-effects.js?v=1',self.location.href).href);
+importScripts(new URL('audio-effects.js?v=2',self.location.href).href);
 const ORT=ROOT+'runtime/';
 const PH=ORT;
 const CACHE='sprAAk-selfhost-v2';
