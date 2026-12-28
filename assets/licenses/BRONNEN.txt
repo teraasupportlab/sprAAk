@@ -1,0 +1,13 @@
+Bronnen van de meegeleverde spraakbestanden:
+- Piper-modellen: https://huggingface.co/rhasspy/piper-voices/tree/6992629d6fdfcf57cbf19cae34e747a532a390f6
+  Modelkaarten meegeleverd; de zes datasets zijn volgens die kaarten CC0.
+- ONNX Runtime Web 1.18.0: https://github.com/microsoft/onnxruntime/tree/v1.18.0
+  MIT-licentie meegeleverd.
+- Piper WASM 1.0.0: https://www.npmjs.com/package/@diffusionstudio/piper-wasm
+  De oorspronkelijke buildinstructies zijn meegeleverd (piper-wasm-BUILD.md).
+- Piper phonemize: https://github.com/wide-video/piper-phonemize
+  Broncode en build zoals beschreven in de oorspronkelijke buildinstructies.
+- eSpeak NG: https://github.com/rhasspy/espeak-ng
+  GPL-licentietekst meegeleverd. Bij publieke distributie kunnen verplichtingen
+  voor de overeenkomstige broncode gelden. De exacte upstream buildrevisie
+  van dit npm-pakket is niet vastgesteld; controleer dit voordat je publiceert.
