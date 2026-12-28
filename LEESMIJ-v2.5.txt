@@ -1,0 +1,59 @@
+sprAAk v2.5 — Audiostudio
+========================
+Deze ZIP bevat uitsluitend nieuwe en gewijzigde websitebestanden. De update
+is cumulatief vanaf sprAAk v2.2 en bevat ook de regelaars van v2.4.
+De grote ZIP v2.3 met dertien stemmen is NIET nodig.
+
+INSTALLATIE
+- Upload eerst de bestanden uit audiostudio/ in de gelijknamige nieuwe map.
+- Upload audio-effects.js naar de hoofdmap van sprAAk.
+- Vervang engine.js, sprAAk.js, studio.js, style.css en index.html.
+- Laat de zes bestaande stemmodellen, runtime, profiles.json en brabans/
+  ongewijzigd. Geen MP3 en geen nieuwe stemmodellen.
+- Open https://teraasupportlab.github.io/sprAAk/ en druk Ctrl+F5.
+  Kies Audiostudio in het hoofdmenu.
+
+ROBOTGELUID
+Selecteer een bestaand robotprofiel en een effect: origineel, nasaal,
+telefoon/radio, robot, echo of ruimtegalm. Stel de sterkte in en beluister.
+Origineel beluistert dezelfde robot zonder effect. Klik op Opslaan.
+Snelheid, toonhoogte, volume en uitspraakvariatie blijven in de Stemstudio
+instelbaar. De effectinstellingen worden ook daar behouden bij opslaan.
+Nasaal simuleert een nasale klank met resonantiefilters (geen verandering
+van articulatie). Echo en galm kunnen de audiolengte kort verlengen.
+Bestaande profielen blijven neutraal tenzij je zelf een effect kiest.
+
+CENTRALE KOPPELING
+Klik op Exporteer profiles.json en upload dat bestand in de hoofdmap van
+sprAAk om het gekozen robotgeluid ook voor andere apparaten te publiceren.
+Kopieer koppeling geeft per geselecteerde robot een bruikbaar HTML-voorbeeld.
+De bron voor alle projecten op teraasupportlab.github.io blijft sprAAk.
+Zie KOPPELING-ANDERE-SITES.txt voor de eenmalige aansluiting.
+Er is geen server-side TTS: Piper genereert spraak bij de luisteraar in
+de browser; geen vooraf gemaakte MP3, geen spraak-API en geen upload
+van opname of tekst naar een externe spraakdienst.
+
+MONTAGE
+- Voeg robotspraak toe met het opgeslagen profiel, importeer eigen audio
+  (inclusief muziek of geluidseffecten) of neem op met de microfoon.
+  De browser vraagt hiervoor toestemming. Geen achtergrondmuziek meegeleverd.
+- Selecteer een spoor (stemmen, muziek, effecten) of voeg een spoor toe.
+- Sleep fragmenten naar een ander tijdstip of spoor. Klik op de tijdlijn
+  om de cursor te verplaatsen. Gebruik de regelaars onder de tijdlijn:
+  start, van/tot, tempo, toonhoogte, volume, fade-in/out en effect.
+- Splits bij de cursor, dupliceer, verwijder; demp sporen met M.
+- Onder Bestand kun je ook stilte toevoegen.
+- Afspelen, pauzeren, stoppen en in-/uitzoomen.
+- Automatisch opslaan in de browser (IndexedDB, indien beschikbaar).
+  Bewaar project downloadt een .sprAAkproject met montage en bronaudio;
+  Open project herstelt deze montage. Geen MP3.
+- Exporteer WAV is uitsluitend een optionele handmatige uitvoer.
+  Bij normale robotspraak wordt geen audiobestand gemaakt of gedownload.
+
+TECHNIEK
+Maximaal 5 minuten per montage, 8 sporen, 160 clips en 180 MiB bron-PCM.
+Uitvoer WAV 44,1 kHz stereo. Bij zeer grote projecten kan mengen even duren.
+Tempo/toonhoogte zijn onafhankelijk, maar grote veranderingen kunnen hoorbare
+bewerkingseffecten geven. Het mixvolume wordt zo nodig tegen oversturing begrensd.
+Desktop 1000x500, mobiele weergave aangepast.
+BrAAbans: de 212 woorden en 20 goedkeuringen, Alex op 0,8, blijven behouden.

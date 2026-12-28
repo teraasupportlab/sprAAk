@@ -1,5 +1,6 @@
 /* Piper ONNX inference in a dedicated classic worker. No browser speech fallback. */
 const ROOT=new URL('assets/',self.location.href).href;
+importScripts(new URL('audio-effects.js?v=1',self.location.href).href);
 const ORT=ROOT+'runtime/';
 const PH=ORT;
 const CACHE='sprAAk-selfhost-v2';
@@ -74,29 +75,75 @@ function idsFromIPA(ipa){
   }
   ids.push(...(map['$']||[2]));return ids;
 }
-async function speak(text,rate,ipa){
+async function speak(text,rate,ipa,pitch=0,volume=1,expression="normal",effect="clean",effectMix=.65){
   if(!session)throw Error('Laad eerst een stem.');
+  if(!Number.isFinite(rate)||rate<.65||rate>1.35||!Number.isFinite(pitch)||pitch< -6||pitch>6||!Number.isFinite(volume)||volume<.5||volume>1.5||!['calm','normal','expressive'].includes(expression))throw Error('Ongeldige steminstellingen.');
+  const variation=expression==='calm'?.75:expression==='expressive'?1.2:1;
   const lines=ipa?[{phoneme_ids:idsFromIPA(text)}]:await phonemize(text);
   const parts=[];
   for(const line of lines){
     const ids=line.phoneme_ids;
     if(!ids?.length)continue;
     const inputs={input:new ort.Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(ids.length)),[1]),
-      scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale,config.inference.length_scale/rate,config.inference.noise_w),[3])};
+      scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale*variation,config.inference.length_scale/rate,config.inference.noise_w*variation),[3])};
     if(session.inputNames.includes('sid'))inputs.sid=new ort.Tensor('int64',BigInt64Array.of(BigInt(speakerId)),[1]);
     const result=await session.run(inputs);parts.push(Float32Array.from(result[session.outputNames[0]].data));
   }
   if(!parts.length)throw Error('Geen audio gegenereerd.');
   const samples=new Float32Array(parts.reduce((n,p)=>n+p.length,0));let pos=0;for(const p of parts){samples.set(p,pos);pos+=p.length;}
-  return {samples,sampleRate:config.audio.sample_rate};
+  return {samples:SprAAkEffects.apply(shapeVoice(samples,config.audio.sample_rate,pitch,volume),config.audio.sample_rate,effect,effectMix),sampleRate:config.audio.sample_rate};
+}
+// Pitch independent of tempo: resample, then restore duration with waveform-similarity overlap/add.
+// A zero-pitch, unit-volume profile passes its original waveform through unchanged.
+function shapeVoice(input,sr,pitch,volume){
+  let samples=input;
+  if(pitch!==0&&input.length>2){
+    const ratio=2**(pitch/12), n=Math.max(2,Math.round(input.length/ratio)), shifted=new Float32Array(n);
+    // Linear interpolation is sufficient for these small speech pitch shifts.
+    for(let i=0;i<n;i++){
+      const pos=Math.min(input.length-1,i*ratio),j=Math.floor(pos),f=pos-j;
+      const a=input[j],b=input[Math.min(j+1,input.length-1)];shifted[i]=a+(b-a)*f;
+    }
+    const target=input.length, frame=Math.min(Math.max(32,Math.round(sr*.04)),n,target), hop=Math.max(1,Math.floor(frame/2));
+    const overlap=frame-hop, search=Math.round(sr*.012), output=new Float32Array(target);
+    output.set(shifted.subarray(0,frame));
+    for(let out=hop;out<target;out+=hop){
+      const nominal=Math.round(out/ratio), maxStart=Math.max(0,n-frame);
+      const lo=Math.max(0,Math.min(maxStart,nominal-search)),hi=Math.max(lo,Math.min(maxStart,nominal+search));
+      let best=Math.min(maxStart,nominal), bestScore=-Infinity;
+      const count=Math.min(overlap,target-out);
+      // Select a waveform-aligned input frame instead of repeating or dropping at arbitrary points.
+      for(let pos=lo;pos<=hi;pos+=2){
+        let xy=0,xx=0,yy=0;for(let k=0;k<count;k+=3){const x=output[out+k],y=shifted[pos+k];xy+=x*y;xx+=x*x;yy+=y*y;}
+        const score=xy/Math.sqrt(xx*yy+1e-12)-.015*Math.abs(pos-nominal)/Math.max(1,search);
+        if(score>bestScore){bestScore=score;best=pos;}
+      }
+      const len=Math.min(frame,target-out,n-best);
+      for(let k=0;k<len;k++){
+        if(k<overlap){const f=(k+.5)/overlap;output[out+k]=output[out+k]*(1-f)+shifted[best+k]*f;}
+        else output[out+k]=shifted[best+k];
+      }
+    }
+    // Quiet the final milliseconds, so pitch correction never introduces an abrupt cut.
+    const fade=Math.min(Math.round(sr*.006),Math.floor(output.length/2));
+    for(let i=0;i<fade;i++)output[output.length-1-i]*=i/Math.max(1,fade-1);
+    samples=output;
+  }
+  if(volume!==1){
+    let peak=0;for(const sample of samples)peak=Math.max(peak,Math.abs(sample));
+    const gain=Math.min(volume,peak>0?.98/peak:volume),out=new Float32Array(samples.length);
+    for(let i=0;i<samples.length;i++)out[i]=samples[i]*gain;
+    samples=out;
+  }
+  return samples;
 }
 self.onmessage=async({data})=>{
-  const {id,action,voice,text,rate,ipa}=data;
+  const {id,action,voice,text,rate,ipa,pitch=0,volume=1,expression='normal',effect='clean',effectMix=.65}=data;
   try{
     if(action==='load'){const result=await load(voice);send('done',{id,...result});}
     else if(action==='speak'){
       if(voice){const v=parseVoice(voice);if(v.model!==current)throw Error('Laad eerst de gekozen stem.');speakerId=v.speaker;}
-      const {samples,sampleRate}=await speak(text,rate,ipa);postMessage({kind:'done',id,samples,sampleRate},[samples.buffer]);}
+      const {samples,sampleRate}=await speak(text,rate,ipa,pitch,volume,expression,effect,effectMix);postMessage({kind:'done',id,samples,sampleRate},[samples.buffer]);}
     else throw Error('Onbekende opdracht');
   }catch(e){send('error',{id,message:e?.message||String(e)});}
 };

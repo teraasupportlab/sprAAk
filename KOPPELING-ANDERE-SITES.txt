@@ -1,0 +1,49 @@
+sprAAk — centrale koppeling met Ter AA-projecten
+=================================================
+Eenmalig op elke pagina die een robotstem moet gebruiken:
+
+<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=6"></script>
+<button id="spreek">Beluister</button>
+<script>
+document.getElementById('spreek').onclick = async function(){
+  try {
+    await SprAAk.speak('Hallo, waarmee kan ik je helpen?', {
+      profile: 'aadrie',
+      published: true
+    });
+  } catch (e) {
+    console.error(e);
+  }
+};
+</script>
+
+Gebruik de exacte profielcode uit de Audiostudio. Kopieer koppeling
+genereert dit voorbeeld automatisch voor het gekozen robotprofiel.
+Je kunt vanuit elk bestaand event (bijv. de telefoonknop in ICTMCC)
+SprAAk.speak(tekst,{profile:'aadrie',published:true}) aanroepen.
+
+published:true leest het gepubliceerde profiles.json en negeert de lokale
+proefinstellingen op de huidige browser. Zonder published:true worden
+lokale, opgeslagen profielinstellingen gebruikt indien aanwezig.
+De centrale JSON wordt eenmaal per pagina geladen. Na een profielwijziging
+en GitHub Pages-publicatie: open/ververs de andere projectpagina.
+
+Bestaande code met SprAAk.speak(tekst,{profile:...}) hoeft voor effecten
+niet verder te wijzigen, mits die de nieuwe sprAAk.js laadt. Verhoog een
+oude versie-query naar v=6 en gebruik published:true wanneer de pagina
+steeds het gepubliceerde profiel moet gebruiken.
+
+Veelvoorkomende bestaande profielcodes (controleer in de Audiostudio):
+haarrie, saam, aadje, aadrie, saartje, maartin, haarald, retorteraa.
+De profielcode is leidend, niet de spelling van de robotnaam.
+
+Spreek pas af na een gebruikersklik (browserbeleid voor automatisch geluid).
+Annuleer lopende spraak met SprAAk.stop().
+SprAAk.preload({profile:'aadrie',published:true}) kan het gekozen model voorbereiden.
+SprAAk.generate(tekst, {profile:'aadrie',published:true}) levert samples en
+sampleRate terug zonder automatisch af te spelen of een bestand te maken.
+
+De koppeling werkt voor pagina's op hetzelfde GitHub Pages-domein
+teraasupportlab.github.io, ook bij verschillende repositories. Een ander
+domein vereist een aparte veilige hosting-/workeroplossing; dat is geen
+onderdeel van deze ZIP. Andere repositories zijn niet rechtstreeks aangepast.

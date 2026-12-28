@@ -13,6 +13,15 @@
   });
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const fallbackVoice={haarrie:'nl_NL-alex-medium',saam:'nl_BE-nathalie-medium',aadje:'nl_NL-pim-medium',aadrie:'nl_NL-ronnie-medium',saartje:'nl_BE-nathalie-medium',maartin:'nl_NL-alex-medium',haarald:'nl_BE-flemishguy-medium',retorteraa:'nl_NL-pim-medium'};
+  const removed=/^(?:nl_NL-mls-medium:(?:[0-9]|[1-4][0-9]|5[01])|nl_NL-(?:dii|miro)-medium|kitten-nl-(?:sanne|fenna|daan|bram|joris))$/;
+  const effects=Object.freeze({clean:'Origineel',nasal:'Nasaal',radio:'Telefoon / radio',robot:'Robot',echo:'Echo',room:'Ruimtegalm'});
+  function tuning(p={}){
+    const pitch=Number(p.pitch??0),volume=Number(p.volume??1),expression=p.expression??'normal';
+    if(!Number.isFinite(pitch)||pitch< -6||pitch>6||!Number.isFinite(volume)||volume<.5||volume>1.5||!['calm','normal','expressive'].includes(expression))throw Error('Ongeldige steminstellingen.');
+    const effect=p.effect??'clean',effectMix=Number(p.effectMix??.65);
+    if(!own(effects,effect)||!Number.isFinite(effectMix)||effectMix<0||effectMix>1)throw Error('Ongeldig audio-effect.');
+    return {pitch,volume,expression,effect,effectMix};
+  }
   let profilePromise;
   const copy=obj=>JSON.parse(JSON.stringify(obj));
   function validate(input){
@@ -22,21 +31,24 @@
     if(!entries.length||entries.length>100)throw Error('Gebruik 1–100 profielen.');
     for(const [key,p] of entries){
       if(!/^[a-z0-9_-]{1,48}$/.test(key)||!p||typeof p!=='object')throw Error('Ongeldig profiel: '+key);
-      const chosen=own(voices,p.voice)?p.voice:/^nl_NL-mls-medium:(?:[0-9]|[1-4][0-9]|5[01])$/.test(p.voice)?(own(fallbackVoice,key)?fallbackVoice[key]:'nl_NL-alex-medium'):null;
+      const chosen=own(voices,p.voice)?p.voice:removed.test(p.voice)?(own(fallbackVoice,key)?fallbackVoice[key]:'nl_NL-alex-medium'):null;
       if(!chosen)throw Error('Ongeldige stem in profiel: '+key);
       const rate=Number(p.rate);if(!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige snelheid: '+key);
       const replacements=Object.create(null);
       const rules=Object.entries(p.replacements||{});
       if(rules.length>250)throw Error('Te veel uitspraakregels.');
       for(const [from,to] of rules){if(!from.trim()||from.length>160||typeof to!=='string'||to.length>200||!to.trim())throw Error('Ongeldige uitspraakregel.');replacements[from]=to;}
-      out[key]={name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:chosen,rate,replacements};
+      out[key]={name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:chosen,rate,...tuning(p),replacements};
     }
     return out;
   }
-  async function getProfiles(){
-    try{const local=localStorage.getItem(STORE);if(local)return copy(validate(JSON.parse(local)));}catch{}
+  async function getPublishedProfiles(){
     profilePromise||=fetch(new URL('profiles.json',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Profielen ophalen mislukt.');return r.json()}).then(validate).catch(e=>{profilePromise=null;throw e;});
     return copy(await profilePromise);
+  }
+  async function getProfiles(){
+    try{const local=localStorage.getItem(STORE);if(local)return copy(validate(JSON.parse(local)));}catch{}
+    return getPublishedProfiles();
   }
   function saveProfiles(data){const checked=validate(data);localStorage.setItem(STORE,JSON.stringify(checked));return copy(checked);}
   function resetProfiles(){localStorage.removeItem(STORE);profilePromise=null;}
@@ -52,7 +64,7 @@
     ensureWorker(){
       if(this.worker)return this.worker;
       if(base.origin!==location.origin)throw Error('sprAAk moet op hetzelfde domein staan als deze website.');
-      const worker=new Worker(new URL('engine.js?v=3',base));this.worker=worker;
+      const worker=new Worker(new URL('engine.js?v=6',base));this.worker=worker;
       worker.onmessage=({data})=>{if(data.kind==='progress'){try{this.progress?.(data.message);}catch{}return;}
         const p=this.pending.get(data.id);if(!p)return;this.pending.delete(data.id);clearTimeout(p.timer);data.kind==='error'?p.reject(Error(data.message)):p.resolve(data);};
       worker.onerror=e=>this.killWorker(e.message||'WASM-worker fout');
@@ -61,16 +73,29 @@
     killWorker(reason){this.worker?.terminate();this.worker=null;this.voice=null;for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(Error(reason));}this.pending.clear();}
     call(action,args){return new Promise((resolve,reject)=>{const id=++this.next;let timer;try{const worker=this.ensureWorker();timer=setTimeout(()=>this.killWorker('Time-out bij laden/genereren.'),240000);this.pending.set(id,{resolve,reject,timer});worker.postMessage({id,action,...args});}catch(e){clearTimeout(timer);this.pending.delete(id);reject(e);}});}
     async resolve(options){
-      const profiles=options.profile?await getProfiles():{};
+      const profiles=options.profile?(options.published?await getPublishedProfiles():await getProfiles()):{};
       if(options.profile&&!own(profiles,options.profile))throw Error('Onbekend profiel: '+options.profile);
       const p=profiles[options.profile]||{};
       const voice=options.voice||p.voice||'nl_BE-rdh-medium';
       const rate=Number(options.rate??p.rate??1);
       if(!own(voices,voice)||!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige stem/snelheid.');
-      return {voice,rate,replacements:options.replacements||p.replacements||{}};
+      return {voice,rate,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
     }
     async loadVoice(voice){if(this.voice===voice&&this.worker)return 0;const start=performance.now();try{await this.call('load',{voice});this.voice=voice;return performance.now()-start;}catch(e){this.voice=null;throw e;}}
     preload(options={}){return this.enqueue(async token=>{try{this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');return {voice:p.voice,loadMs:await this.loadVoice(p.voice)};}finally{this.progress=null;}});}
+    generate(text,options={}){
+      text=String(text).trim();if(!text||text.length>500)return Promise.reject(Error('Gebruik 1–500 tekens per uiting.'));
+      return this.enqueue(async token=>{
+        try{
+          this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');
+          const pronunciation=options.ipa?text:replaceWords(text,p.replacements);
+          if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
+          const loadMs=await this.loadVoice(p.voice);if(token!==this.token)throw Error('Geannuleerd');
+          const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,ipa:!!options.ipa});if(token!==this.token)throw Error('Geannuleerd');
+          return {...p,samples,sampleRate,loadMs,generateMs:performance.now()-t,duration:samples.length/sampleRate,pronunciation};
+        }finally{this.progress=null;}
+      });
+    }
     speak(text,options={}){
       text=String(text).trim();if(!text||text.length>500)return Promise.reject(Error('Gebruik 1–500 tekens per uiting.'));
       const start=performance.now();
@@ -85,10 +110,10 @@
           const pronunciation=options.ipa?text:replaceWords(text,p.replacements);
           if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
           const loadMs=await this.loadVoice(p.voice);if(token!==this.token)throw Error('Geannuleerd');
-          const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,ipa:!!options.ipa});if(token!==this.token)throw Error('Geannuleerd');
+          const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,ipa:!!options.ipa});if(token!==this.token)throw Error('Geannuleerd');
           const generateMs=performance.now()-t;const buffer=this.audio.createBuffer(1,samples.length,sampleRate);buffer.copyToChannel(samples,0);
           const source=this.audio.createBufferSource();source.buffer=buffer;source.connect(this.audio.destination);
-          const result={voice:p.voice,loadMs,generateMs,responseMs:0,duration:samples.length/sampleRate,pronunciation};
+          const result={voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,loadMs,generateMs,responseMs:0,duration:samples.length/sampleRate,pronunciation};
           await new Promise((resolve,reject)=>{this.playback={source,reject};source.onended=()=>{this.playback=null;resolve();};
             try{source.start();result.responseMs=performance.now()-start;try{options.onStart?.({...result});}catch{}}catch(e){this.playback=null;reject(e);}
           });return result;
@@ -98,6 +123,6 @@
     stop(){this.token++;if(this.playback){const {source,reject}=this.playback;this.playback=null;source.onended=null;try{source.stop();}catch{}reject(Error('Geannuleerd'));}if(this.pending.size)this.killWorker('Geannuleerd');}
   }
   const main=new Client();
-  window.SprAAk=Object.freeze({voices,base:base.href,getProfiles,saveProfiles,resetProfiles,validateProfiles:validate,
-    create:()=>new Client(),speak:(...args)=>main.speak(...args),preload:(...args)=>main.preload(...args),stop:()=>main.stop()});
+  window.SprAAk=Object.freeze({voices,effects,base:base.href,getProfiles,getPublishedProfiles,saveProfiles,resetProfiles,validateProfiles:validate,
+    create:()=>new Client(),generate:(...args)=>main.generate(...args),speak:(...args)=>main.speak(...args),preload:(...args)=>main.preload(...args),stop:()=>main.stop()});
 })();
