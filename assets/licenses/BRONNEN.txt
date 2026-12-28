@@ -11,3 +11,5 @@ Bronnen van de meegeleverde spraakbestanden:
   GPL-licentietekst meegeleverd. Bij publieke distributie kunnen verplichtingen
   voor de overeenkomstige broncode gelden. De exacte upstream buildrevisie
   van dit npm-pakket is niet vastgesteld; controleer dit voordat je publiceert.
+
+- MLS Nederlands Medium (52 sprekers): dezelfde Piper-revisie; dataset MLS Dutch, CC BY 4.0, https://www.openslr.org/94/. Zie nl_NL-mls-medium-MODEL_CARD.txt.
