@@ -1,0 +1,38 @@
+sprAAk — volledige BrAAbans-stemmentest
+=========================================
+Upload de inhoud van deze ZIP naar de bestaande sprAAk-repository.
+Behoud brabans/ als map. Geen modellen of runtimebestanden vervangen.
+
+Open na publicatie https://teraasupportlab.github.io/sprAAk/brabans/
+en ververs zo nodig met Ctrl+F5.
+
+De woordenlijst bevat alle 200 items uit BrAAbans-v7/uitspraak/woorden.json.
+8 van de 20 Piper-testitems komen daarin al voor (hoofdletter-ongevoelig).
+12 testitems zijn aanvullend; totaal 212 unieke items.
+Alle 20 voor Alex goedgekeurde uitspraakinstellingen, inclusief de
+individuele snelheden en de IPA-instelling, zijn exact bewaard.
+De overige 192 items starten voor Alex op 0,80× en nog niet goedgekeurd.
+De bestaande fonetische schrijfwijzen zijn suggesties voor Piper en zijn
+nog niet met Alex gecontroleerd. De betekenis is beschikbaar waar aanwezig.
+
+Zoeken en "Alleen nog te beoordelen" maken het eenvoudig de lijst af te
+werken. Correcties, voortgang en laatste geselecteerde item blijven lokaal
+bewaard. De vorige test wordt op woordnaam gemigreerd, niet op positie;
+de meegeleverde goedgekeurde Alex-uitspraken hebben bij de eerste migratie
+voorrang. Nieuwe correcties kunnen weer als JSON worden geëxporteerd.
+
+Ook het centrale robotprofiel profiles.json heeft alleen voor hAArrie
+Alex op 0,80× en de goedgekeurde tekstuele vervangingen gekregen.
+De per-item snelheden en de IPA-correctie van 'wa' blijven in de testlijst;
+het centrale profiel ondersteunt één globaal tempo en tekstvervangingen.
+Andere robotprofielen zijn ongewijzigd.
+Als een bestaande lokale profieloverride nog de vorige stem heeft,
+selecteer dan hAArrie in Stemstudio en wijzig naar Alex/0,80, of laad
+de standaardprofielen (dat wist alle lokale profieloverrides).
+De lokale uitspraakbeoordelingen worden daardoor niet gewist.
+
+TEST
+Op localhost in Chromium getest: 212 items, 20 goedkeuringen, Alex/0,80
+voor een nieuw item, zoeken, filteren, export, lokale opslag, daadwerkelijke
+spraak, IPA-behoud, 1000x500 zonder buitenpagina-scroll, mobiel zonder
+horizontale scroll. GitHub Pages na upload moet nog worden gecontroleerd.

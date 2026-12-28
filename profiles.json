@@ -1,10 +1,78 @@
 {
-  "haarrie": {"name":"hAArrie","project":"BrAAbans","voice":"nl_BE-rdh-medium","rate":0.95,"replacements":{}},
-  "saam": {"name":"sAAm","project":"TAAIent","voice":"nl_BE-nathalie-medium","rate":0.85,"replacements":{}},
-  "aadje": {"name":"AAdje","project":"Medewerker ICT","voice":"nl_NL-pim-medium","rate":1,"replacements":{}},
-  "aadrie": {"name":"AAdrie","project":"ICTMCC / Servicedesk","voice":"nl_NL-ronnie-medium","rate":1,"replacements":{}},
-  "saartje": {"name":"sAArtje","project":"ICTMCC / Servicedesk","voice":"nl_BE-nathalie-medium","rate":1,"replacements":{}},
-  "maartin": {"name":"mAArtin","project":"GereedschAAp","voice":"nl_NL-alex-medium","rate":0.95,"replacements":{}},
-  "haarald": {"name":"hAArald","project":"assemblAAge","voice":"nl_BE-flemishguy-medium","rate":0.9,"replacements":{}},
-  "retorteraa": {"name":"Reportage","project":"TerAAstad","voice":"nl_NL-pim-medium","rate":1,"replacements":{}}
+  "haarrie": {
+    "name": "hAArrie",
+    "project": "BrAAbans",
+    "voice": "nl_NL-alex-medium",
+    "rate": 0.8,
+    "replacements": {
+      "Houdoe": "houwdoe",
+      "houdoe": "houwdoe",
+      "skôn": "schôn",
+      "Skôn": "schôn",
+      "Kei": "kaai",
+      "kei": "kaai",
+      "Gij": "geijh",
+      "gij": "geijh",
+      "ge": "guh",
+      "Ge": "guh",
+      "bèkske": "bekskuh",
+      "Bèkske": "bekskuh",
+      "Nie": "nie",
+      "hedde gij": "hedde gei",
+      "Helmond": "Hellimond",
+      "Wa zedde gij aan ’t doen?": "Wa zedde gij aan ut doen?",
+      "Da is kei skôn!": "Da is kai skôn!",
+      "Zulle we een bèkske koffie doen?": "Zulle we een bèckskuh koffie doen?",
+      "Ik ga efkes naar de stad.": "Ik ga èffkus naar de stad."
+    }
+  },
+  "saam": {
+    "name": "sAAm",
+    "project": "TAAIent",
+    "voice": "nl_BE-nathalie-medium",
+    "rate": 0.85,
+    "replacements": {}
+  },
+  "aadje": {
+    "name": "AAdje",
+    "project": "Medewerker ICT",
+    "voice": "nl_NL-pim-medium",
+    "rate": 1,
+    "replacements": {}
+  },
+  "aadrie": {
+    "name": "AAdrie",
+    "project": "ICTMCC / Servicedesk",
+    "voice": "nl_NL-ronnie-medium",
+    "rate": 1,
+    "replacements": {}
+  },
+  "saartje": {
+    "name": "sAArtje",
+    "project": "ICTMCC / Servicedesk",
+    "voice": "nl_BE-nathalie-medium",
+    "rate": 1,
+    "replacements": {}
+  },
+  "maartin": {
+    "name": "mAArtin",
+    "project": "GereedschAAp",
+    "voice": "nl_NL-alex-medium",
+    "rate": 0.95,
+    "replacements": {}
+  },
+  "haarald": {
+    "name": "hAArald",
+    "project": "assemblAAge",
+    "voice": "nl_BE-flemishguy-medium",
+    "rate": 0.9,
+    "replacements": {}
+  },
+  "retorteraa": {
+    "name": "Reportage",
+    "project": "TerAAstad",
+    "voice": "nl_NL-pim-medium",
+    "rate": 1,
+    "replacements": {}
+  }
 }
