@@ -1,0 +1,33 @@
+VERWIJDER UIT DE ACTIEVE GITHUB-REPOSITORY
+
+1. Volledige map stemmentest/ (3 bestanden).
+
+2. Uitsluitend deze 22 MLS-bestanden uit assets/voices/:
+assets/voices/nl_NL-mls-medium.onnx.json
+assets/voices/nl_NL-mls-medium.onnx.parts.json
+assets/voices/nl_NL-mls-medium.onnx.part0
+assets/voices/nl_NL-mls-medium.onnx.part1
+assets/voices/nl_NL-mls-medium.onnx.part2
+assets/voices/nl_NL-mls-medium.onnx.part3
+assets/voices/nl_NL-mls-medium.onnx.part4
+assets/voices/nl_NL-mls-medium.onnx.part5
+assets/voices/nl_NL-mls-medium.onnx.part6
+assets/voices/nl_NL-mls-medium.onnx.part7
+assets/voices/nl_NL-mls-medium.onnx.part8
+assets/voices/nl_NL-mls-medium.onnx.part9
+assets/voices/nl_NL-mls-medium.onnx.part10
+assets/voices/nl_NL-mls-medium.onnx.part11
+assets/voices/nl_NL-mls-medium.onnx.part12
+assets/voices/nl_NL-mls-medium.onnx.part13
+assets/voices/nl_NL-mls-medium.onnx.part14
+assets/voices/nl_NL-mls-medium.onnx.part15
+assets/voices/nl_NL-mls-medium.onnx.part16
+assets/voices/nl_NL-mls-medium.onnx.part17
+assets/voices/nl_NL-mls-medium.onnx.part18
+assets/voices/nl_NL-mls-medium.onnx.part19
+
+3. Verouderde MLS-documentatie:
+assets/licenses/nl_NL-mls-medium-MODEL_CARD.txt
+MLS-TESTRESULTATEN.txt
+
+Laat alle overige bestanden staan. Dit verwijdert bestanden uit de actieve versie, niet uit de Git-geschiedenis.

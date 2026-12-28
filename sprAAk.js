@@ -9,10 +9,10 @@
     'nl_BE-nathalie-medium':'Nathalie · Vlaams',
     'nl_NL-pim-medium':'Pim · Nederlands',
     'nl_NL-ronnie-medium':'Ronnie · Nederlands',
-    'nl_NL-alex-medium':'Alex · Nederlands',
-    ...Object.fromEntries(Array.from({length:52},(_,i)=>['nl_NL-mls-medium:'+i,'MLS '+String(i+1).padStart(2,'0')+' · Nederlands']))
+    'nl_NL-alex-medium':'Alex · Nederlands'
   });
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const fallbackVoice={haarrie:'nl_NL-alex-medium',saam:'nl_BE-nathalie-medium',aadje:'nl_NL-pim-medium',aadrie:'nl_NL-ronnie-medium',saartje:'nl_BE-nathalie-medium',maartin:'nl_NL-alex-medium',haarald:'nl_BE-flemishguy-medium',retorteraa:'nl_NL-pim-medium'};
   let profilePromise;
   const copy=obj=>JSON.parse(JSON.stringify(obj));
   function validate(input){
@@ -21,13 +21,15 @@
     const entries=Object.entries(input);
     if(!entries.length||entries.length>100)throw Error('Gebruik 1–100 profielen.');
     for(const [key,p] of entries){
-      if(!/^[a-z0-9_-]{1,48}$/.test(key)||!p||typeof p!=='object'||!own(voices,p.voice))throw Error('Ongeldig profiel: '+key);
+      if(!/^[a-z0-9_-]{1,48}$/.test(key)||!p||typeof p!=='object')throw Error('Ongeldig profiel: '+key);
+      const chosen=own(voices,p.voice)?p.voice:/^nl_NL-mls-medium:(?:[0-9]|[1-4][0-9]|5[01])$/.test(p.voice)?(own(fallbackVoice,key)?fallbackVoice[key]:'nl_NL-alex-medium'):null;
+      if(!chosen)throw Error('Ongeldige stem in profiel: '+key);
       const rate=Number(p.rate);if(!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige snelheid: '+key);
       const replacements=Object.create(null);
       const rules=Object.entries(p.replacements||{});
       if(rules.length>250)throw Error('Te veel uitspraakregels.');
       for(const [from,to] of rules){if(!from.trim()||from.length>160||typeof to!=='string'||to.length>200||!to.trim())throw Error('Ongeldige uitspraakregel.');replacements[from]=to;}
-      out[key]={name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:p.voice,rate,replacements};
+      out[key]={name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:chosen,rate,replacements};
     }
     return out;
   }
@@ -50,7 +52,7 @@
     ensureWorker(){
       if(this.worker)return this.worker;
       if(base.origin!==location.origin)throw Error('sprAAk moet op hetzelfde domein staan als deze website.');
-      const worker=new Worker(new URL('engine.js?v=2',base));this.worker=worker;
+      const worker=new Worker(new URL('engine.js?v=3',base));this.worker=worker;
       worker.onmessage=({data})=>{if(data.kind==='progress'){try{this.progress?.(data.message);}catch{}return;}
         const p=this.pending.get(data.id);if(!p)return;this.pending.delete(data.id);clearTimeout(p.timer);data.kind==='error'?p.reject(Error(data.message)):p.resolve(data);};
       worker.onerror=e=>this.killWorker(e.message||'WASM-worker fout');

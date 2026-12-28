@@ -15,7 +15,6 @@ $models = @{
  'nl_NL-pim-medium'='nl_NL/pim/medium/'
  'nl_NL-ronnie-medium'='nl_NL/ronnie/medium/'
  'nl_NL-alex-medium'='nl_NL/alex/medium/'
- 'nl_NL-mls-medium'='nl_NL/mls/medium/'
 }
 function Download-File($url,$path){
  Write-Host "Ophalen: $url"
@@ -50,5 +49,5 @@ foreach($id in $models.Keys){
   @{bytes=$size;parts=$parts}|ConvertTo-Json -Compress|Set-Content -Encoding ASCII (Join-Path $voices ($id+'.onnx.parts.json'))
  }finally{if(Test-Path $tmp){Remove-Item $tmp -Force}}
 }
-@{version=1;voices=@($models.Keys);speakerCount=58}|ConvertTo-Json -Compress|Set-Content -Encoding ASCII (Join-Path $assets 'installatie.json')
+@{version=1;voices=@($models.Keys);speakerCount=6}|ConvertTo-Json -Compress|Set-Content -Encoding ASCII (Join-Path $assets 'installatie.json')
 Write-Host 'Klaar. Upload de volledige map assets en de overige websitebestanden naar sprAAk.'

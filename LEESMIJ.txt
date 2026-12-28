@@ -1,56 +1,31 @@
-sprAAk v2 — MLS-stemmentest, uitbreiding voor de bestaande website
-================================================================
-Deze update bevat UITSLUITEND nieuwe en gewijzigde bestanden. De zes eerder
-geplaatste stemmen en alle runtimebestanden blijven staan.
+sprAAk v2.2 — zes oorspronkelijke Piper-stemmen
+================================================
+Deze ZIP bevat alleen nieuwe/gewijzigde bestanden. BrAAbans en alle
+robotprofielen zijn niet gewijzigd. De 212 woorden en zinnen en jouw
+20 goedgekeurde uitspraken voor Alex blijven behouden.
 
-PLAATSEN
-1. Pak de ZIP uit. Upload de bestanden in de hoofdmap naar sprAAk/main.
-2. Upload assets/voices/ naar de bestaande map assets/voices/:
-   20 modeldelen (part0 t/m part19) en 2 JSON-bestanden.
-   De grootste bestanden zijn exact 4.000.000 bytes (4 MB).
-   Upload eventueel drie of vier modeldelen per keer.
-3. Upload ook beide bestanden in assets/licenses/, assets/installatie.json,
-   brabans/app.js en de drie nieuwe bestanden in stemmentest/.
-4. Wacht tot GitHub Pages gereed is, open de site en ververs met Ctrl+F5.
-   Als een oude browsercache problemen geeft: Stemstudio > Stemcache wissen.
-   Je robotprofielen en beoordelingen blijven behouden.
+Upload de inhoud van de ZIP naar de bestaande sprAAk-map op GitHub.
+Behoud de mappenstructuur. Vervang rootbestanden en assets/installatie.json
+en assets/licenses/BRONNEN.txt. Je hoeft geen stemmen opnieuw te uploaden.
 
-https://teraasupportlab.github.io/sprAAk/
-https://teraasupportlab.github.io/sprAAk/stemmentest/
+BELANGRIJK: GitHub's uploadfunctie verwijdert geen oude bestanden.
+Verwijder zelf de map stemmentest/ en de 22 bestanden van het MLS-model
+uit assets/voices/. Zie VERWIJDERLIJST.txt. Verwijder NIET de hele map
+assets/voices: de zes oorspronkelijke modellen blijven nodig.
 
-STEMMEN KIEZEN
-In de nieuwe stemmentest staan 52 sprekers uit het Nederlandse MLS-model.
-Klik een nummer aan en beluister de instelbare testtekst. Bij eerste gebruik
-wordt het gedeelde model (76,6 MB) opgehaald; wisselen tussen de 52 stemmen
-hergebruikt dezelfde geladen ONNX-sessie. Beoordeel, kies tempo en noteer een
-robotnaam of karakter. De beoordelingen worden lokaal bewaard. Exporteer
-ze als JSON voor een back-up of om met Peter te delen.
+De Stemstudio biedt nu uitsluitend RDH, Flemishguy, Nathalie, Pim, Ronnie
+en Alex. De link naar de MLS-stemmentest is verwijderd.
+hAArrie blijft Alex met tempo 0,80 (profiles.json is bewust niet vervangen).
+Lokale profielen die eerder een MLS-stem gebruikten, krijgen een bestaande
+voorkeurstem voor bekende robots, anders Alex. Naam, tempo en uitspraakregels
+blijven behouden. Sla zo'n profiel opnieuw op of exporteer het.
 
-De Stemstudio heeft nu 58 stemopties (6 bestaande + 52 MLS). Eerder opgeslagen
-profielen blijven werken. Goedgekeurde en afgekeurde MLS-stemmen worden
-respectievelijk met ✓ en × gemarkeerd in de stemkeuze op dit apparaat.
-Selecteer een robot, kies een MLS-stem en sla het profiel op. Exporteer
-profiles.json en upload het naar GitHub als je de robotprofielen voor alle
-gebruikers wilt publiceren.
+Na GitHub Pages-publicatie: open https://teraasupportlab.github.io/sprAAk/
+en ververs Ctrl+F5. Eventueel "Stemcache wissen" in Stemstudio gebruiken
+om het oude MLS-model ook uit de browsercache te verwijderen; de bestaande
+stemmen worden vervolgens bij gebruik opnieuw gedownload.
+BrAAbans: https://teraasupportlab.github.io/sprAAk/brabans/
 
-API EN HERGEBRUIK
-<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=2"></script>
-Gebruik in een klikhandler:
-await SprAAk.speak('Welkom bij Ter AA!', {voice:'nl_NL-mls-medium:0'});
-De cijfers 0 t/m 51 corresponderen met MLS 01 t/m 52 in de interface.
-Bestaande profielen en stem-ID's blijven ongewijzigd. De scripts blijven op
-hetzelfde domein. Er wordt geen externe spraak-API gebruikt.
-
-CACHE EN HERSTEL
-De nieuwe cacheversie voorkomt dat oude modeldelen van vóór de 4 MB-splitsing
-worden gemengd met de nieuwe bestanden. Het eerste gebruik kan daarom
-opnieuw downloaden. Cache Storage kan door de browser worden gewist.
-Setup-sprAAk.ps1 is alleen voor herstel: het haalt de zeven modellen op en
-splitst ze in maximaal 4.000.000 bytes. Het is niet nodig voor dit ZIP-bestand.
-
-BRONNEN
-Piper MLS-model: https://huggingface.co/rhasspy/piper-voices/tree/6992629d6fdfcf57cbf19cae34e747a532a390f6/nl/nl_NL/mls/medium
-Modelcard: assets/licenses/nl_NL-mls-medium-MODEL_CARD.txt
-Trainingsdata: Multilingual LibriSpeech (MLS), Nederlands; OpenSLR 94;
-CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
-Modelrepository: MIT. Behoud de bronvermeldingen en bestaande licenties.
+Setup-sprAAk.ps1 is alleen voor herstel en haalt uitsluitend de zes
+oorspronkelijke modellen op in delen van maximaal 4.000.000 bytes.
+Er wordt geen externe spraak-API gebruikt tijdens normaal gebruik.

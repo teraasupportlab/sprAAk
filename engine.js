@@ -20,8 +20,6 @@ async function fetchAsset(url, persistent=true){
   return bytes.buffer;
 }
 function parseVoice(id){
-  const m=/^nl_NL-mls-medium:(0|[1-9]\d?)$/.exec(id);
-  if(m&&Number(m[1])<52)return {model:'nl_NL-mls-medium',speaker:Number(m[1])};
   if(/^(nl_BE-(rdh|flemishguy|nathalie)|nl_NL-(pim|ronnie|alex))-medium$/.test(id))return {model:id,speaker:0};
   throw Error('Onbekende stem');
 }
@@ -30,7 +28,7 @@ async function loadModel(path){
   const res=await fetch(path+'.parts.json',{cache:'no-cache'});
   if(!res.ok)throw Error('Stem ontbreekt op sprAAk. Voer eerst Setup-sprAAk.ps1 uit en upload de map assets.');
   const info=await res.json();
-  if(!Array.isArray(info.parts)||!info.parts.length||info.parts.length>32||!Number.isInteger(info.bytes)||info.bytes>100000000)throw Error('Ongeldige stemindex.');
+  if(!Array.isArray(info.parts)||!info.parts.length||info.parts.length>16||!Number.isInteger(info.bytes)||info.bytes>100000000)throw Error('Ongeldige stemindex.');
   const model=new Uint8Array(info.bytes);let pos=0;
   for(let i=0;i<info.parts.length;i++){
     const expected=path.split('/').pop()+'.part'+i;
