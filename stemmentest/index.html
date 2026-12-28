@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sprAAk · Stemmen kiezen</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="test.css"></head>
+<body><main class="test-shell">
+<header><div class="brand">spr<span>AA</span>k <small>Stemmentest</small></div><a href="../">← Stemstudio</a></header>
+<div class="test-summary"><div><strong>52 Nederlandse stemmen</strong><small>MLS · één gedeeld spraakmodel</small></div><div class="progress-block"><span id="counts">0 / 52 beoordeeld</span><progress id="progress" max="52" value="0"></progress></div><button id="export" class="outline">Exporteer beoordelingen</button></div>
+<div class="test-layout"><section class="voice-panel" aria-label="Kies een MLS-stem"><div class="voice-heading"><strong>Stem kiezen</strong><div class="legend"><span>○ Onbeoordeeld</span><span class="yes">✓ Goedgekeurd</span><span class="no">× Afgekeurd</span></div></div><div class="voice-grid" id="voices"></div><div class="nav-buttons"><button id="prev">← Vorige</button><button id="next">Volgende →</button></div></section>
+<section class="test-editor" aria-label="Geselecteerde stem"><div class="selection"><div><small>Geselecteerde stem</small><h1 id="current">MLS 01</h1></div><span id="ratingTag" class="rating-tag">Onbeoordeeld</span></div>
+<label>Testtekst<textarea id="testText" rows="2" maxlength="500">Hallo! Welkom bij Ter AA. Ik help je vandaag graag verder.</textarea></label>
+<label>Tempo <output id="rateVal">1,00×</output><input type="range" min=".65" max="1.35" step=".05" value="1" id="rate"></label>
+<div class="actions"><button id="play" class="primary">▶ Beluisteren</button><button id="stop" disabled>■ Stop</button></div>
+<div class="judgments"><button id="approve" class="approve">✓ Goedkeuren</button><button id="reject" class="reject">× Afkeuren</button><button id="neutral" title="Beoordeling wissen">↺</button></div>
+<label>Notitie / geschikte robot<input id="note" maxlength="160" placeholder="Bijv. warm, duidelijk – sAArtje"></label>
+<div id="status" role="status" aria-live="polite">Kies een stem. Bij de eerste keer wordt het gedeelde model opgehaald.</div>
+</section></div>
+<footer><span id="foot">Beoordelingen worden op dit apparaat bewaard. Goedgekeurde stemmen krijgen een ✓ in de stemkeuze van Stemstudio.</span></footer>
+</main><script src="../sprAAk.js?v=2"></script><script src="test.js?v=2"></script></body></html>
