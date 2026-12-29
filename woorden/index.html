@@ -112,7 +112,7 @@ function ready(){
  let error=dirty?'Sla eerst je wijzigingen op.':issue(rows);
  if(error){msg(error);return false}return true
 }
-$('test').onclick=()=>{if(ready()&&persist(rows))window.open('/brAAbans2/?proef=1&les='+current().group+'&woord='+encodeURIComponent(selected||''),'_blank','noopener')};
+$('test').onclick=()=>{if(ready()&&persist(rows))window.open('/brAAbans/?proef=1&les='+current().group+'&woord='+encodeURIComponent(selected||''),'_blank','noopener')};
 $('export').onclick=()=>{
  if(!ready())return;
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,2)],{type:'application/json'}));a.download='woorden.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
