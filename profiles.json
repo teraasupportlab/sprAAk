@@ -1068,5 +1068,21 @@
     "replacements": {
       "AA": "A"
     }
+  },
+  "aabraham": {
+    "image": "assets/robots/aabraham.webp",
+    "approved": false,
+    "name": "AAbraham",
+    "project": "tijdmAAchine",
+    "voice": "nl_NL-alex-medium",
+    "rate": 0.85,
+    "pitch": -2,
+    "volume": 1,
+    "expression": "calm",
+    "effect": "clean",
+    "effectMix": 0.65,
+    "replacements": {
+      "AA": "A"
+    }
   }
 }
