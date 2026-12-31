@@ -1375,5 +1375,41 @@
       "lang": "nl-NL",
       "voiceURI": "Microsoft Frank - Dutch (Netherlands)"
     }
+  },
+  "maax": {
+    "image": "assets/robots/maax.webp",
+    "approved": false,
+    "name": "mAAx",
+    "project": "ChAAtgpt",
+    "voice": "nl_NL-alex-medium",
+    "rate": 1,
+    "pitch": 1,
+    "volume": 1,
+    "expression": "normal",
+    "effect": "clean",
+    "effectMix": 0.65,
+    "replacements": {
+      "mAAx": "Max",
+      "ChAAtgpt": "Chat GPT",
+      "Ter AA": "Ter A"
+    }
+  },
+  "sjaak": {
+    "image": "assets/robots/sjaak.webp",
+    "approved": false,
+    "name": "sjAAk",
+    "project": "Uit-elkAAr",
+    "voice": "nl_NL-ronnie-medium",
+    "rate": 0.95,
+    "pitch": -2,
+    "volume": 1,
+    "expression": "normal",
+    "effect": "clean",
+    "effectMix": 0.65,
+    "replacements": {
+      "sjAAk": "Sjaak",
+      "Uit-elkAAr": "Uit elkaar",
+      "Ter AA": "Ter A"
+    }
   }
 }
