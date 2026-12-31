@@ -1,6 +1,10 @@
 Bronnen van de meegeleverde spraakbestanden:
 - Piper-modellen: https://huggingface.co/rhasspy/piper-voices/tree/6992629d6fdfcf57cbf19cae34e747a532a390f6
   Modelkaarten meegeleverd; de zes datasets zijn volgens die kaarten CC0.
+- Stem nl_NL-cml496-medium (Nederlandse vrouwenstem): Piper-496-Restored van
+  danieltyukov, https://huggingface.co/danieltyukov/piper-nl-cml496
+  Licentie CC BY 4.0 (naamsvermelding verplicht). Model in delen gesplitst;
+  max_pause toegevoegd aan de .onnx.json (sprAAk kort lange pauzes in). Getraind op CML-TTS (CC BY 4.0) met opnamen van LibriVox.
 - ONNX Runtime Web 1.18.0: https://github.com/microsoft/onnxruntime/tree/v1.18.0
   MIT-licentie meegeleverd.
 - Piper WASM 1.0.0: https://www.npmjs.com/package/@diffusionstudio/piper-wasm

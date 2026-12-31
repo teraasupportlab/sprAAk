@@ -1,0 +1,9 @@
+# Model card for cml496 (medium)
+
+* Name: Piper-496-Restored, by danieltyukov
+* Source: https://huggingface.co/danieltyukov/piper-nl-cml496
+* License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+* Changes: model split into parts; max_pause added to the .onnx.json (sprAAk shortens long pauses)
+* Language: nl_NL (Dutch, Netherlands), one female LibriVox reader
+* Samplerate: 22,050Hz
+* Dataset: CML-TTS speaker 496, CC BY 4.0; fine-tuned from nl_NL-pim-medium

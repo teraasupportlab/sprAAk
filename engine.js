@@ -21,7 +21,7 @@ async function fetchAsset(url, persistent=true){
   return bytes.buffer;
 }
 function parseVoice(id){
-  if(/^(nl_BE-(rdh|flemishguy|nathalie)|nl_NL-(pim|ronnie|alex))-medium$/.test(id))return {model:id,speaker:0};
+  if(/^(nl_BE-(rdh|flemishguy|nathalie)|nl_NL-(pim|ronnie|alex|cml496))-medium$/.test(id))return {model:id,speaker:0};
   throw Error('Onbekende stem');
 }
 function voicePath(model){return ROOT+'voices/'+model+'.onnx';}
@@ -87,11 +87,28 @@ async function speak(text,rate,ipa,pitch=0,volume=1,expression="normal",effect="
     const inputs={input:new ort.Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(ids.length)),[1]),
       scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale*variation,config.inference.length_scale/rate,config.inference.noise_w*variation),[3])};
     if(session.inputNames.includes('sid'))inputs.sid=new ort.Tensor('int64',BigInt64Array.of(BigInt(speakerId)),[1]);
-    const result=await session.run(inputs);parts.push(Float32Array.from(result[session.outputNames[0]].data));
+    const result=await session.run(inputs);const audio=Float32Array.from(result[session.outputNames[0]].data);parts.push(config.max_pause?shortenPauses(audio,config.audio.sample_rate,config.max_pause):audio);
   }
   if(!parts.length)throw Error('Geen audio gegenereerd.');
   const samples=new Float32Array(parts.reduce((n,p)=>n+p.length,0));let pos=0;for(const p of parts){samples.set(p,pos);pos+=p.length;}
   return {samples:SprAAkEffects.apply(shapeVoice(samples,config.audio.sample_rate,pitch,volume),config.audio.sample_rate,effect,effectMix),sampleRate:config.audio.sample_rate};
+}
+// Only for voices with max_pause (seconds) in their .onnx.json: shorten long silences, fade 5 ms at each cut.
+function shortenPauses(x,sr,max){
+  const L=Math.round(sr*.01),n=Math.floor(x.length/L),fade=Math.round(sr*.005);let peak=0;for(const v of x)peak=Math.max(peak,Math.abs(v));
+  const quiet=i=>{let e=0;for(let j=i*L;j<i*L+L;j++)e+=x[j]*x[j];return Math.sqrt(e/L)<peak*.025;};
+  const out=[];let from=0;
+  for(let i=0;i<n;){
+    if(!quiet(i)){i++;continue;}
+    let j=i;while(j<n&&quiet(j))j++;
+    const keep=Math.round((i===0||j===n?max/2:max)*sr/2),a=i*L,b=j===n?x.length:j*L;
+    if(b-a>2*keep+2*fade){out.push([from,a+keep]);from=b-keep;}
+    i=j;
+  }
+  out.push([from,x.length]);
+  const y=new Float32Array(out.reduce((s,[a,b])=>s+b-a,0));let p=0;
+  out.forEach(([a,b],k)=>{y.set(x.subarray(a,b),p);for(let f=0;f<fade;f++){if(k)y[p+f]*=f/fade;if(k<out.length-1)y[p+b-a-1-f]*=f/fade;}p+=b-a;});
+  return y;
 }
 // Pitch independent of tempo: resample, then restore duration with waveform-similarity overlap/add.
 // A zero-pitch, unit-volume profile passes its original waveform through unchanged.
