@@ -12,6 +12,21 @@
     'nl_NL-alex-medium':'Alex · Nederlands'
   });
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const synth=()=>window.speechSynthesis;
+  const isDutch=v=>/^nl(?:[-_]|$)/i.test(v.lang||'');
+  function browserVoices(){return (synth()?.getVoices()||[]).filter(isDutch);}
+  function browserDescriptor(v){
+    if(v==null)return null;
+    if(typeof v!=='object'||typeof v.name!=='string'||!v.name.trim()||v.name.length>250||typeof v.lang!=='string'||!/^nl(?:[-_][a-z0-9]+)*$/i.test(v.lang)||typeof v.voiceURI!=='string'||v.voiceURI.length>500)throw Error('Ongeldige browserstem.');
+    return {name:v.name,lang:v.lang,voiceURI:v.voiceURI};
+  }
+  function findBrowserVoice(d){if(!d)return null;return browserVoices().find(v=>v.lang===d.lang&&v.voiceURI===d.voiceURI&&v.name===d.name)||browserVoices().find(v=>v.lang===d.lang&&v.name===d.name)||null;}
+  async function awaitBrowserVoice(d){
+    if(!d||!synth())return null;
+    const ready=findBrowserVoice(d);if(ready||synth().getVoices().length)return ready;
+    return new Promise(resolve=>{const engine=synth();let timer;const done=()=>{clearTimeout(timer);engine.removeEventListener('voiceschanged',changed);resolve(findBrowserVoice(d));};const changed=()=>{if(engine.getVoices().length)done();};engine.addEventListener('voiceschanged',changed);timer=setTimeout(done,800);changed();});
+  }
+
   const fallbackVoice={haarrie:'nl_NL-alex-medium',saam:'nl_BE-nathalie-medium',aadje:'nl_NL-pim-medium',aadrie:'nl_NL-ronnie-medium',saartje:'nl_BE-nathalie-medium',maartin:'nl_NL-alex-medium',haarald:'nl_BE-flemishguy-medium',retorteraa:'nl_NL-pim-medium'};
   const removed=/^(?:nl_NL-mls-medium:(?:[0-9]|[1-4][0-9]|5[01])|nl_NL-(?:dii|miro)-medium|kitten-nl-(?:sanne|fenna|daan|bram|joris))$/;
   const effects=Object.freeze({clean:'Origineel',nasal:'Nasaal',radio:'Telefoon / radio',robot:'Robot',echo:'Echo',room:'Ruimtegalm',whisper:'Fluisterstem',giant:'Reus',cartoon:'Cartoon',metal:'Metaal',double:'Dubbele stem',megaphone:'Megafoon'});
@@ -40,6 +55,7 @@
       for(const [from,to] of rules){if(!from.trim()||from.length>160||typeof to!=='string'||to.length>200||!to.trim())throw Error('Ongeldige uitspraakregel.');replacements[from]=to;}
       const image=/^assets\/robots\/[a-z0-9_-]+\.webp$/.test(p.image||'')?p.image:'';
       out[key]={image,approved:p.approved===true,...(p.approved===true&&typeof p.approvedAt==='string'?{approvedAt:p.approvedAt}:{}),name:String(p.name||key).slice(0,80),project:String(p.project||'').slice(0,100),voice:chosen,rate,...tuning(p),replacements};
+      if(p.browserVoice)out[key].browserVoice=browserDescriptor(p.browserVoice);
       if(p.utterances){
         const settings=Object.create(null);
         for(const [text,u] of Object.entries(p.utterances)){
@@ -56,7 +72,7 @@
     profilePromise||=fetch(new URL('profiles.json',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Profielen ophalen mislukt.');return r.json()}).then(validate).catch(e=>{profilePromise=null;throw e;});
     return copy(await profilePromise);
   }
-  function voiceSignature(p){return JSON.stringify([p.utterances||{},p.voice,Number(p.rate),...Object.values(tuning(p)),Object.entries(p.replacements||{}).sort(([a],[b])=>a.localeCompare(b))]);}
+  function voiceSignature(p){return JSON.stringify([p.utterances||{},p.voice,p.browserVoice||null,Number(p.rate),...Object.values(tuning(p)),Object.entries(p.replacements||{}).sort(([a],[b])=>a.localeCompare(b))]);}
   function withApproval(previous,next,approve){
     const same=previous&&voiceSignature(previous)===voiceSignature(next);
     const approved=approve===undefined?!!(same&&previous.approved):approve===true;
@@ -69,6 +85,7 @@
     for(const [id,p] of Object.entries(local)){
       const old=published[id];
       merged[id]={...old,...p,image:p.image||old?.image||''};
+      if(!p.browserVoice)delete merged[id].browserVoice;
       if(id==='retorteraa'&&merged[id].name==='Reportage')merged[id].name='ReporterAA';
     }
     return validate(merged);
@@ -108,10 +125,11 @@
       const exact=text && !options.ipa && !options.replacements && voice===p.voice && p.utterances && own(p.utterances,text) ? p.utterances[text] : null;
       const rate=Number(options.rate??exact?.rate??p.rate??1);
       if(!own(voices,voice)||!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige stem/snelheid.');
-      return {voice,rate,ipa:options.ipa??exact?.ipa??false,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
+      const browserVoice=browserDescriptor(own(options,'browserVoice')?options.browserVoice:options.voice?null:p.browserVoice);
+      return {voice,browserVoice,rate,ipa:options.ipa??exact?.ipa??false,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
     }
     async loadVoice(voice){if(this.voice===voice&&this.worker)return 0;const start=performance.now();try{await this.call('load',{voice});this.voice=voice;return performance.now()-start;}catch(e){this.voice=null;throw e;}}
-    preload(options={}){return this.enqueue(async token=>{try{this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');return {voice:p.voice,loadMs:await this.loadVoice(p.voice)};}finally{this.progress=null;}});}
+    preload(options={}){return this.enqueue(async token=>{try{this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');const t=performance.now();const v=await awaitBrowserVoice(p.browserVoice);if(token!==this.token)throw Error('Geannuleerd');if(v)return {voice:p.voice,browserVoice:p.browserVoice,backend:'browser',loadMs:performance.now()-t};return {voice:p.voice,backend:'piper',fallback:!!p.browserVoice,loadMs:await this.loadVoice(p.voice)};}finally{this.progress=null;}});}
     generate(text,options={}){
       text=String(text).trim();if(!text||text.length>500)return Promise.reject(Error('Gebruik 1–500 tekens per uiting.'));
       return this.enqueue(async token=>{
@@ -121,8 +139,24 @@
           if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
           const loadMs=await this.loadVoice(p.voice);if(token!==this.token)throw Error('Geannuleerd');
           const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,ipa:!!p.ipa});if(token!==this.token)throw Error('Geannuleerd');
-          return {...p,samples,sampleRate,loadMs,generateMs:performance.now()-t,duration:samples.length/sampleRate,pronunciation};
+          return {...p,backend:'piper',fallback:!!p.browserVoice,samples,sampleRate,loadMs,generateMs:performance.now()-t,duration:samples.length/sampleRate,pronunciation};
         }finally{this.progress=null;}
+      });
+    }
+    async speakBrowser(p,v,pronunciation,options,start,loadMs){
+      const engine=synth(),u=new window.SpeechSynthesisUtterance(pronunciation);
+      u.voice=v;u.lang=v.lang;u.rate=p.rate;u.pitch=Math.min(2,Math.max(0,Math.pow(2,p.pitch/12)));u.volume=Math.min(1,p.volume);
+      return new Promise((resolve,reject)=>{
+        const result={...p,backend:'browser',fallback:false,loadMs,generateMs:null,responseMs:null,duration:null,pronunciation};
+        let started=false,timer,at=0;
+        const clean=()=>{clearTimeout(timer);u.onstart=u.onend=u.onerror=null;if(this.playback?.utterance===u)this.playback=null;};
+        const fail=message=>{clean();reject(Error(message));};
+        this.playback={utterance:u,reject:err=>{clean();reject(err);}};
+        u.onstart=()=>{started=true;at=performance.now();result.responseMs=at-start;clearTimeout(timer);timer=setTimeout(()=>{fail('Browserstem reageert niet meer.');engine.cancel();},180000);try{options.onStart?.({...result});}catch{}};
+        u.onend=()=>{if(!started){fail('Browserstem heeft geen hoorbare start gemeld.');return;}result.duration=(performance.now()-at)/1000;clean();resolve(result);};
+        u.onerror=e=>fail('Browserstem: '+(e.error||'afspelen mislukt'));
+        timer=setTimeout(()=>{fail('Browserstem start niet. Kies een andere stem of Piper.');engine.cancel();},12000);
+        try{engine.speak(u);}catch(e){fail(e.message);}
       });
     }
     speak(text,options={}){
@@ -130,28 +164,32 @@
       const start=performance.now();
       // Unlock during the click/tap, before asynchronous model loading.
       let unlock;
-      try{this.audio ||=new (window.AudioContext||window.webkitAudioContext)();unlock=this.audio.resume();}catch(e){return Promise.reject(e);}
+      try{this.audio ||=new (window.AudioContext||window.webkitAudioContext)();unlock=this.audio.resume();}catch(e){unlock=Promise.reject(e);}
       unlock.catch(()=>{});
       return this.enqueue(async token=>{
         try{
-          this.progress=options.onProgress;await unlock;if(token!==this.token)throw Error('Geannuleerd');
+          this.progress=options.onProgress;if(token!==this.token)throw Error('Geannuleerd');
           const p=await this.resolve(options,text);if(token!==this.token)throw Error('Geannuleerd');
           const pronunciation=options.ipa?text:replaceWords(text,p.replacements);
           if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
+          const voiceStart=performance.now();const v=p.ipa?null:await awaitBrowserVoice(p.browserVoice);if(token!==this.token)throw Error('Geannuleerd');
+          if(v)return await this.speakBrowser(p,v,pronunciation,options,start,performance.now()-voiceStart);
+          if(p.browserVoice)try{options.onProgress?.('Browserstem '+(p.ipa?'ondersteunt geen IPA':'niet beschikbaar')+'; Piper-reservestem laden…');}catch{}
+          await unlock;if(token!==this.token)throw Error('Geannuleerd');
           const loadMs=await this.loadVoice(p.voice);if(token!==this.token)throw Error('Geannuleerd');
           const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,ipa:!!p.ipa});if(token!==this.token)throw Error('Geannuleerd');
           const generateMs=performance.now()-t;const buffer=this.audio.createBuffer(1,samples.length,sampleRate);buffer.copyToChannel(samples,0);
           const source=this.audio.createBufferSource();source.buffer=buffer;source.connect(this.audio.destination);
-          const result={voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,loadMs,generateMs,responseMs:0,duration:samples.length/sampleRate,pronunciation};
+          const result={voice:p.voice,backend:'piper',fallback:!!p.browserVoice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,loadMs,generateMs,responseMs:0,duration:samples.length/sampleRate,pronunciation};
           await new Promise((resolve,reject)=>{this.playback={source,reject};source.onended=()=>{this.playback=null;resolve();};
             try{source.start();result.responseMs=performance.now()-start;try{options.onStart?.({...result});}catch{}}catch(e){this.playback=null;reject(e);}
           });return result;
         }finally{this.progress=null;}
       });
     }
-    stop(){this.token++;if(this.playback){const {source,reject}=this.playback;this.playback=null;source.onended=null;try{source.stop();}catch{}reject(Error('Geannuleerd'));}if(this.pending.size)this.killWorker('Geannuleerd');}
+    stop(){this.token++;if(this.playback){const {source,utterance,reject}=this.playback;this.playback=null;if(utterance){utterance.onstart=utterance.onend=utterance.onerror=null;reject(Error('Geannuleerd'));try{synth()?.cancel();}catch{}}else{source.onended=null;try{source.stop();}catch{}reject(Error('Geannuleerd'));}}if(this.pending.size)this.killWorker('Geannuleerd');}
   }
   const main=new Client();
-  window.SprAAk=Object.freeze({voices,effects,base:base.href,getProfiles,getPublishedProfiles,saveProfiles,resetProfiles,validateProfiles:validate,mergeProfiles,voiceSignature,withApproval,
+  window.SprAAk=Object.freeze({voices,effects,browserVoices,findBrowserVoice,base:base.href,getProfiles,getPublishedProfiles,saveProfiles,resetProfiles,validateProfiles:validate,mergeProfiles,voiceSignature,withApproval,
     create:()=>new Client(),generate:(...args)=>main.generate(...args),speak:(...args)=>main.speak(...args),preload:(...args)=>main.preload(...args),stop:()=>main.stop()});
 })();

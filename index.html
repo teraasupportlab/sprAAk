@@ -14,6 +14,7 @@
 <section class="effect-controls" aria-label="Geluidseffecten">
 <div class="effect-toolbar"><strong>Geluidseffect</strong><label class="mix-control">Effectsterkte <output id="mixValue">65%</output><input id="mix" type="range" min="0" max="1" step=".05" value=".65"></label></div>
 <div id="effectGrid" class="effect-options" role="group" aria-label="Kies een geluidseffect"></div>
+<div id="browserSettings" hidden style="display:none"><label>Reservestem (Piper)<select id="fallbackVoice"></select></label><small id="browserHint" style="color:#c3d4dd;display:block;margin-top:5px"></small></div>
 </section>
 <div class="row text-controls"><label>Uitspraakregels <small>schrijfwijze = uitspraak</small><textarea id="rules" rows="3" placeholder="skôn = skon"></textarea></label>
 <label>Testtekst<textarea id="testText" rows="2" maxlength="500">Hallo! Welkom bij Ter AA. Ik help je vandaag graag verder.</textarea></label></div>
@@ -21,4 +22,4 @@
 <div class="metrics"><div><small>Laadtijd</small><strong id="loadTime">—</strong></div><div><small>Genereren</small><strong id="genTime">—</strong></div><div><small>Tot start audio</small><strong id="responseTime">—</strong></div></div>
 <div id="status" role="status" aria-live="polite">Kies een robotprofiel.</div></section></div>
 <footer><span id="cacheStatus">Modelcache controleren…</span><button id="copyLink" class="outline">Kopieer koppeling</button><button id="export" class="outline">Exporteer profiles.json</button><button id="reset" class="outline">Standaardprofielen</button><button id="clear" class="outline">Stemcache wissen</button></footer>
-</main><script src="sprAAk.js?v=10"></script><script src="studio.js?v=10"></script></body></html>
+</main><script src="sprAAk.js?v=11"></script><script src="studio.js?v=11"></script></body></html>

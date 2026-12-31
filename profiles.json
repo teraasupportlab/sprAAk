@@ -492,45 +492,53 @@
   },
   "aali": {
     "image": "assets/robots/aali.webp",
-    "approved": false,
+    "approved": true,
     "name": "AAli",
     "project": "The-AA-Team / TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "voice": "nl_BE-flemishguy-medium",
+    "rate": 1.25,
+    "pitch": 2,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.65,
-    "replacements": {}
+    "effect": "nasal",
+    "effectMix": 0.85,
+    "replacements": {
+      "Ter AA": "Ter A"
+    },
+    "approvedAt": "2026-12-30T18:54:18.161Z"
   },
   "aarno": {
     "image": "assets/robots/aarno.webp",
-    "approved": false,
+    "approved": true,
     "name": "AArno",
     "project": "Arbo / TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
+    "voice": "nl_NL-ronnie-medium",
+    "rate": 1.15,
     "pitch": 0,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "cartoon",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A"
+    },
+    "approvedAt": "2026-12-31T12:04:32.302Z"
   },
   "activistaa": {
     "image": "assets/robots/activistaa.webp",
     "approved": false,
     "name": "ActivistAA",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_BE-nathalie-medium",
     "rate": 1,
     "pitch": 0,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A"
+    }
   },
   "advocaat": {
     "image": "assets/robots/advocaat.webp",
@@ -743,17 +751,20 @@
   },
   "hoogbegaafd": {
     "image": "assets/robots/hoogbegaafd.webp",
-    "approved": false,
+    "approved": true,
     "name": "HoogbegAAfd",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_NL-ronnie-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": 3,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A"
+    },
+    "approvedAt": "2026-12-31T12:03:37.158Z"
   },
   "humaan": {
     "image": "assets/robots/humaan.webp",
@@ -772,17 +783,20 @@
   },
   "journalistaa": {
     "image": "assets/robots/journalistaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "JournalistAA",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "voice": "nl_BE-nathalie-medium",
+    "rate": 1.2,
+    "pitch": 2,
     "volume": 1,
-    "expression": "normal",
-    "effect": "clean",
+    "expression": "calm",
+    "effect": "nasal",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A"
+    },
+    "approvedAt": "2026-12-30T18:58:55.657Z"
   },
   "magistraat": {
     "image": "assets/robots/magistraat.webp",
@@ -1041,17 +1055,20 @@
   },
   "saarah": {
     "image": "assets/robots/saarah.webp",
-    "approved": false,
+    "approved": true,
     "name": "sAArah",
     "project": "The-AA-Team / TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_BE-nathalie-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": 3,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "radio",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A"
+    },
+    "approvedAt": "2026-12-30T18:56:18.321Z"
   },
   "jaacob": {
     "image": "assets/robots/jaacob.webp",
@@ -1072,19 +1089,20 @@
   },
   "aabraham": {
     "image": "assets/robots/aabraham.webp",
-    "approved": false,
+    "approved": true,
     "name": "AAbraham",
     "project": "tijdmAAchine",
     "voice": "nl_NL-alex-medium",
-    "rate": 0.85,
-    "pitch": -2,
+    "rate": 0.65,
+    "pitch": -3,
     "volume": 1,
     "expression": "calm",
-    "effect": "clean",
+    "effect": "giant",
     "effectMix": 0.65,
     "replacements": {
       "AA": "A"
-    }
+    },
+    "approvedAt": "2026-12-30T18:52:03.513Z"
   },
   "baart": {
     "image": "assets/robots/baart.webp",
@@ -1188,21 +1206,22 @@
   },
   "gast-vrouw": {
     "image": "",
-    "approved": false,
+    "approved": true,
     "name": "Gast vrouw",
     "project": "Gastsprekers (herbruikbaar)",
-    "voice": "nl_NL-ronnie-medium",
+    "voice": "nl_BE-nathalie-medium",
     "rate": 1.15,
-    "pitch": 5,
+    "pitch": 2,
     "volume": 1,
     "expression": "expressive",
-    "effect": "clean",
+    "effect": "radio",
     "effectMix": 0.65,
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
       "sAArtje": "Saartje"
-    }
+    },
+    "approvedAt": "2026-12-31T12:02:46.310Z"
   },
   "gast-man": {
     "image": "",

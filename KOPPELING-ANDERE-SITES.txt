@@ -2,7 +2,7 @@ sprAAk — centrale koppeling met Ter AA-projecten
 =================================================
 Eenmalig op elke pagina die een robotstem moet gebruiken:
 
-<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=7"></script>
+<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=11"></script>
 <button id="spreek">Beluister</button>
 <script>
 document.getElementById('spreek').onclick = async function(){
@@ -30,7 +30,7 @@ en GitHub Pages-publicatie: open/ververs de andere projectpagina.
 
 Bestaande code met SprAAk.speak(tekst,{profile:...}) hoeft voor effecten
 niet verder te wijzigen, mits die de nieuwe sprAAk.js laadt. Verhoog een
-oude versie-query naar v=7 en gebruik published:true wanneer de pagina
+oude versie-query naar v=11 en gebruik published:true wanneer de pagina
 steeds het gepubliceerde profiel moet gebruiken.
 
 Veelvoorkomende bestaande profielcodes (controleer in de Audiostudio):
@@ -49,3 +49,18 @@ domein vereist een aparte veilige hosting-/workeroplossing; dat is geen
 onderdeel van deze ZIP. Andere repositories zijn niet rechtstreeks aangepast.
 
 De code reporteraa is een alias voor de oude code retorteraa.
+
+Browserstemmen (v11)
+-------------------
+Kies in de Stemstudio onder Basisstem een beschikbare Nederlandse of Vlaamse
+browserstem. Sla het profiel op, beluister en keur goed. Exporteer profiles.json
+en upload het naar de hoofdmap van sprAAk. browserVoice beschrijft de gekozen
+browserstem; voice blijft de Piper-reservestem. SprAAk.speak gebruikt de
+browserstem als beschikbaar. Bij ontbrekende stem of IPA gebruiken we Piper.
+Tempo, toonhoogte, volume en tekstregels zijn instelbaar; speciale effecten
+werken alleen bij Piper. Browserstemmen kunnen per apparaat verschillen.
+SprAAk.generate levert uitsluitend Piper-samples (ook montage/pre-generatie);
+bij browserprofielen gebruikt het de reservestem en meldt fallback:true.
+Een browserstem kan geen samples leveren om vooraf in het geheugen te bewaren.
+Gebruik v=11 in de andere projecten na publicatie; verouderde scripts ondersteunen
+geen browserVoice. Geen mp3 of nieuwe modellen.
