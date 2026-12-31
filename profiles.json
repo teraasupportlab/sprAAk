@@ -427,17 +427,22 @@
   },
   "maartin": {
     "image": "assets/robots/maartin.webp",
-    "approved": false,
+    "approved": true,
     "name": "mAArtin",
     "project": "GereedschAAp",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_BE-nathalie-medium",
     "rate": 0.95,
-    "pitch": 0,
+    "pitch": -3,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:23:29.038Z"
   },
   "haarald": {
     "image": "assets/robots/haarald.webp",
@@ -526,18 +531,26 @@
   },
   "activistaa": {
     "image": "assets/robots/activistaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "ActivistAA",
     "project": "TerAAstad",
     "voice": "nl_BE-nathalie-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": 2,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:18:03.414Z",
+    "browserVoice": {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "voiceURI": "Google Nederlands"
     }
   },
   "advocaat": {
@@ -576,59 +589,89 @@
   },
   "armoedaa": {
     "image": "assets/robots/armoedaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "ArmoedAA",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "voice": "nl_NL-ronnie-medium",
+    "rate": 0.9,
+    "pitch": 1,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:18:53.134Z"
   },
   "autistaa": {
     "image": "assets/robots/autistaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "AutistAA",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 0.8,
+    "pitch": 3,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:19:39.606Z",
+    "browserVoice": {
+      "name": "Microsoft Frank - Dutch (Netherlands)",
+      "lang": "nl-NL",
+      "voiceURI": "Microsoft Frank - Dutch (Netherlands)"
+    }
   },
   "autocraat": {
     "image": "assets/robots/autocraat.webp",
-    "approved": false,
+    "approved": true,
     "name": "AutocrAAt",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
-    "volume": 1,
+    "rate": 1.2,
+    "pitch": 5,
+    "volume": 0.85,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:20:21.262Z",
+    "browserVoice": {
+      "name": "Microsoft Frank - Dutch (Netherlands)",
+      "lang": "nl-NL",
+      "voiceURI": "Microsoft Frank - Dutch (Netherlands)"
+    }
   },
   "braaille": {
     "image": "assets/robots/braaille.webp",
-    "approved": false,
+    "approved": true,
     "name": "BraAIlle",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 0.8,
+    "pitch": 3,
     "volume": 1,
-    "expression": "normal",
+    "expression": "expressive",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:22:10.278Z"
   },
   "criminaal": {
     "image": "assets/robots/criminaal.webp",
@@ -649,59 +692,79 @@
   },
   "democraat": {
     "image": "assets/robots/democraat.webp",
-    "approved": false,
+    "approved": true,
     "name": "DemocrAAt",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_BE-rdh-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": 5,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "nasal",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:22:49.238Z"
   },
   "dictaator": {
     "image": "assets/robots/dictaator.webp",
-    "approved": false,
+    "approved": true,
     "name": "DictAAtor",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "voice": "nl_BE-nathalie-medium",
+    "rate": 1.15,
+    "pitch": -3,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "giant",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:24:40.254Z"
   },
   "diplomaat": {
     "image": "assets/robots/diplomaat.webp",
-    "approved": false,
+    "approved": true,
     "name": "DiplomAAt",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_BE-nathalie-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": -2,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "nasal",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:25:17.558Z"
   },
   "duurzaam": {
     "image": "assets/robots/duurzaam.webp",
-    "approved": false,
+    "approved": true,
     "name": "DuurzAAm",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
+    "voice": "nl_NL-pim-medium",
+    "rate": 0.85,
     "pitch": 0,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:21:14.926Z"
   },
   "dyslexiaa": {
     "image": "assets/robots/dyslexiaa.webp",
@@ -737,17 +800,22 @@
   },
   "hendicaap": {
     "image": "assets/robots/hendicaap.webp",
-    "approved": false,
+    "approved": true,
     "name": "HendicAAp",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_BE-rdh-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": 5,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "giant",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:25:53.502Z"
   },
   "hoogbegaafd": {
     "image": "assets/robots/hoogbegaafd.webp",
@@ -830,31 +898,46 @@
   },
   "migraant": {
     "image": "assets/robots/migraant.webp",
-    "approved": false,
+    "approved": true,
     "name": "MigrAAnt",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 0.65,
+    "pitch": -1,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "giant",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:27:36.750Z"
   },
   "ondernemaar": {
     "image": "assets/robots/ondernemaar.webp",
-    "approved": false,
+    "approved": true,
     "name": "OndernemAAr",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 1.2,
+    "pitch": 6,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:29:20.750Z",
+    "browserVoice": {
+      "name": "Microsoft Frank - Dutch (Netherlands)",
+      "lang": "nl-NL",
+      "voiceURI": "Microsoft Frank - Dutch (Netherlands)"
+    }
   },
   "oomaa": {
     "image": "assets/robots/oomaa.webp",
@@ -909,35 +992,45 @@
   },
   "propagaanda": {
     "image": "assets/robots/propagaanda.webp",
-    "approved": false,
+    "approved": true,
     "name": "PropagAAnda",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
+    "rate": 0.85,
     "pitch": 0,
-    "volume": 1,
+    "volume": 0.85,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.65,
-    "replacements": {}
+    "effect": "megaphone",
+    "effectMix": 0.85,
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:30:04.230Z"
   },
   "reclasseraar": {
     "image": "assets/robots/reclasseraar.webp",
-    "approved": false,
+    "approved": true,
     "name": "ReclasserAAr",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "voice": "nl_NL-pim-medium",
+    "rate": 1.15,
+    "pitch": 4,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.65,
-    "replacements": {}
+    "effect": "echo",
+    "effectMix": 0.1,
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:31:04.390Z"
   },
   "regenboog": {
     "image": "assets/robots/regenboog.webp",
-    "approved": false,
+    "approved": true,
     "name": "Regenboog",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
@@ -947,49 +1040,74 @@
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:31:23.814Z",
+    "browserVoice": {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "voiceURI": "Google Nederlands"
+    }
   },
   "religiaa": {
     "image": "assets/robots/religiaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "ReligiAA",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
+    "voice": "nl_NL-pim-medium",
     "rate": 1,
-    "pitch": 0,
+    "pitch": 3,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.65,
-    "replacements": {}
+    "effect": "room",
+    "effectMix": 0.45,
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:32:11.990Z"
   },
   "slachtoffaa": {
     "image": "assets/robots/slachtoffaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "SlachtoffAA",
     "project": "TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 0.75,
+    "pitch": -4,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "nasal",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:32:51.951Z"
   },
   "werkloozaa": {
     "image": "assets/robots/werkloozaa.webp",
-    "approved": false,
+    "approved": true,
     "name": "WerkloozAA",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "voice": "nl_BE-flemishguy-medium",
+    "rate": 1.15,
+    "pitch": 6,
     "volume": 1,
-    "expression": "normal",
+    "expression": "calm",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:34:07.078Z"
   },
   "chaang": {
     "image": "assets/robots/chaang.webp",
@@ -1010,17 +1128,22 @@
   },
   "kaarel": {
     "image": "assets/robots/kaarel.webp",
-    "approved": false,
+    "approved": true,
     "name": "kAArel",
     "project": "Zelfstandig wonen / TerAAstad",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 0.7,
+    "pitch": 2,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
+    "effect": "giant",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:26:35.910Z"
   },
   "klaas": {
     "image": "assets/robots/klaas.webp",
@@ -1041,17 +1164,22 @@
   },
   "non-binaar": {
     "image": "assets/robots/non-binaar.webp",
-    "approved": false,
+    "approved": true,
     "name": "non-binAAr",
     "project": "TerAAstad",
-    "voice": "nl_NL-alex-medium",
-    "rate": 1,
+    "voice": "nl_BE-flemishguy-medium",
+    "rate": 1.15,
     "pitch": 0,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.65,
-    "replacements": {}
+    "effect": "robot",
+    "effectMix": 0.35,
+    "replacements": {
+      "Ter AA": "Ter A",
+      "AAdje": "Aadje",
+      "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:28:36.270Z"
   },
   "saarah": {
     "image": "assets/robots/saarah.webp",
@@ -1107,11 +1235,11 @@
   "baart": {
     "image": "assets/robots/baart.webp",
     "approved": true,
-    "approvedAt": "2026-12-31T11:18:48.307Z",
+    "approvedAt": "2026-12-31T12:12:36.926Z",
     "name": "bAArt",
     "project": "RekenmAAt",
     "voice": "nl_NL-ronnie-medium",
-    "rate": 1.2,
+    "rate": 1,
     "pitch": 0,
     "volume": 1,
     "expression": "normal",
@@ -1201,7 +1329,8 @@
       "Koffie": "Koffi",
       "Back-up": "Bek up",
       "Servicedesk": "Survis desk",
-      "Alarm": "A larm"
+      "Alarm": "A larm",
+      "Ter AA": "Ter A"
     }
   },
   "gast-vrouw": {
@@ -1225,12 +1354,12 @@
   },
   "gast-man": {
     "image": "",
-    "approved": false,
+    "approved": true,
     "name": "Gast man",
     "project": "Gastsprekers (herbruikbaar)",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
-    "pitch": 0,
+    "rate": 1.1,
+    "pitch": 1,
     "volume": 1,
     "expression": "normal",
     "effect": "clean",
@@ -1239,6 +1368,12 @@
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
       "sAArtje": "Saartje"
+    },
+    "approvedAt": "2026-12-31T12:17:07.127Z",
+    "browserVoice": {
+      "name": "Microsoft Frank - Dutch (Netherlands)",
+      "lang": "nl-NL",
+      "voiceURI": "Microsoft Frank - Dutch (Netherlands)"
     }
   }
 }
