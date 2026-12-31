@@ -9,8 +9,7 @@
     'nl_BE-nathalie-medium':'Nathalie · Vlaams',
     'nl_NL-pim-medium':'Pim · Nederlands',
     'nl_NL-ronnie-medium':'Ronnie · Nederlands',
-    'nl_NL-alex-medium':'Alex · Nederlands',
-    'nl_NL-cml496-medium':'CML496 (vrouw) · Nederlands'
+    'nl_NL-alex-medium':'Alex · Nederlands'
   });
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const fallbackVoice={haarrie:'nl_NL-alex-medium',saam:'nl_BE-nathalie-medium',aadje:'nl_NL-pim-medium',aadrie:'nl_NL-ronnie-medium',saartje:'nl_BE-nathalie-medium',maartin:'nl_NL-alex-medium',haarald:'nl_BE-flemishguy-medium',retorteraa:'nl_NL-pim-medium'};
@@ -92,7 +91,7 @@
     ensureWorker(){
       if(this.worker)return this.worker;
       if(base.origin!==location.origin)throw Error('sprAAk moet op hetzelfde domein staan als deze website.');
-      const worker=new Worker(new URL('engine.js?v=8',base));this.worker=worker;
+      const worker=new Worker(new URL('engine.js?v=7',base));this.worker=worker;
       worker.onmessage=({data})=>{if(data.kind==='progress'){try{this.progress?.(data.message);}catch{}return;}
         const p=this.pending.get(data.id);if(!p)return;this.pending.delete(data.id);clearTimeout(p.timer);data.kind==='error'?p.reject(Error(data.message)):p.resolve(data);};
       worker.onerror=e=>this.killWorker(e.message||'WASM-worker fout');
