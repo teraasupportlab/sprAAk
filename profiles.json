@@ -1378,28 +1378,29 @@
   },
   "maax": {
     "image": "assets/robots/maax.webp",
-    "approved": false,
+    "approved": true,
     "name": "mAAx",
     "project": "ChAAtgpt",
     "voice": "nl_NL-alex-medium",
-    "rate": 1,
+    "rate": 0.65,
     "pitch": 1,
     "volume": 1,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.65,
+    "effect": "robot",
+    "effectMix": 0.25,
     "replacements": {
       "mAAx": "Max",
       "ChAAtgpt": "Chat GPT",
       "Ter AA": "Ter A"
-    }
+    },
+    "approvedAt": "2027-01-01T18:51:30.283Z"
   },
   "sjaak": {
     "image": "assets/robots/sjaak.webp",
-    "approved": false,
+    "approved": true,
     "name": "sjAAk",
     "project": "Uit-elkAAr",
-    "voice": "nl_NL-ronnie-medium",
+    "voice": "nl_BE-rdh-medium",
     "rate": 0.95,
     "pitch": -2,
     "volume": 1,
@@ -1410,24 +1411,26 @@
       "sjAAk": "Sjaak",
       "Uit-elkAAr": "Uit elkaar",
       "Ter AA": "Ter A"
-    }
+    },
+    "approvedAt": "2027-01-01T18:51:53.931Z"
   },
   "shaarlok": {
     "image": "assets/robots/shaarlok.webp",
-    "approved": false,
+    "approved": true,
     "name": "shAArlok",
     "project": "AchterhAAl",
     "voice": "nl_NL-alex-medium",
-    "rate": 0.85,
-    "pitch": -3,
+    "rate": 0.75,
+    "pitch": -4,
     "volume": 1,
-    "expression": "calm",
+    "expression": "expressive",
     "effect": "clean",
     "effectMix": 0.65,
     "replacements": {
       "shAArlok": "Sjar lok",
       "AchterhAAl": "Achterhaal",
       "Ter AA": "Ter A"
-    }
+    },
+    "approvedAt": "2027-01-01T18:57:13.522Z"
   }
 }
