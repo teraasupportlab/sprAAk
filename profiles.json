@@ -1411,5 +1411,23 @@
       "Uit-elkAAr": "Uit elkaar",
       "Ter AA": "Ter A"
     }
+  },
+  "shaarlok": {
+    "image": "assets/robots/shaarlok.webp",
+    "approved": false,
+    "name": "shAArlok",
+    "project": "AchterhAAl",
+    "voice": "nl_NL-alex-medium",
+    "rate": 0.85,
+    "pitch": -3,
+    "volume": 1,
+    "expression": "calm",
+    "effect": "clean",
+    "effectMix": 0.65,
+    "replacements": {
+      "shAArlok": "Sjar lok",
+      "AchterhAAl": "Achterhaal",
+      "Ter AA": "Ter A"
+    }
   }
 }
