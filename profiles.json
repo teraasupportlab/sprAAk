@@ -1432,5 +1432,21 @@
       "Ter AA": "Ter A"
     },
     "approvedAt": "2027-01-01T18:57:13.522Z"
+  },
+  "cameraa": {
+    "image": "assets/robots/cameraa.webp",
+    "approved": false,
+    "name": "CamerAA",
+    "project": "AchterhAAl",
+    "voice": "nl_NL-pim-medium",
+    "rate": 1.04,
+    "pitch": 2,
+    "volume": 1,
+    "expression": "expressive",
+    "effect": "clean",
+    "effectMix": 0.65,
+    "replacements": {
+      "CamerAA": "Camera"
+    }
   }
 }
