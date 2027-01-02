@@ -102,6 +102,12 @@
     const rx=new RegExp('(^|[^\\p{L}\\p{N}])('+keys.map(escapeRE).join('|')+')(?=$|[^\\p{L}\\p{N}])','gu');
     return text.replace(rx,(_,boundary,word)=>boundary+rules[word]);
   }
+  // AA is the Ter AA brand spelling. Keep displayed text and explicit phonetics intact.
+  function pronunciationText(text,p,options){
+    if(options.ipa)return text;
+    const spoken=replaceWords(text,p.replacements);
+    return p.ipa?spoken:spoken.replace(/AA/g,'A');
+  }
   class Client {
     constructor(){this.worker=null;this.pending=new Map();this.serial=Promise.resolve();this.next=0;this.token=0;this.voice=null;this.audio=null;this.playback=null;this.progress=null;}
     enqueue(fn){const token=this.token;const op=this.serial.then(()=>{if(token!==this.token)throw Error('Geannuleerd');return fn(token);});this.serial=op.catch(()=>{});return op;}
@@ -135,7 +141,7 @@
       return this.enqueue(async token=>{
         try{
           this.progress=options.onProgress;const p=await this.resolve(options,text);if(token!==this.token)throw Error('Geannuleerd');
-          const pronunciation=options.ipa?text:replaceWords(text,p.replacements);
+          const pronunciation=pronunciationText(text,p,options);
           if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
           const loadMs=await this.loadVoice(p.voice);if(token!==this.token)throw Error('Geannuleerd');
           const t=performance.now();const {samples,sampleRate}=await this.call('speak',{text:pronunciation,voice:p.voice,rate:p.rate,pitch:p.pitch,volume:p.volume,expression:p.expression,effect:p.effect,effectMix:p.effectMix,ipa:!!p.ipa});if(token!==this.token)throw Error('Geannuleerd');
@@ -170,7 +176,7 @@
         try{
           this.progress=options.onProgress;if(token!==this.token)throw Error('Geannuleerd');
           const p=await this.resolve(options,text);if(token!==this.token)throw Error('Geannuleerd');
-          const pronunciation=options.ipa?text:replaceWords(text,p.replacements);
+          const pronunciation=pronunciationText(text,p,options);
           if(pronunciation.length>800)throw Error('Uitspraaktekst is te lang.');
           const voiceStart=performance.now();const v=p.ipa?null:await awaitBrowserVoice(p.browserVoice);if(token!==this.token)throw Error('Geannuleerd');
           if(v)return await this.speakBrowser(p,v,pronunciation,options,start,performance.now()-voiceStart);

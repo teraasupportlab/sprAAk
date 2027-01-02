@@ -2,7 +2,7 @@ sprAAk — centrale koppeling met Ter AA-projecten
 =================================================
 Eenmalig op elke pagina die een robotstem moet gebruiken:
 
-<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=11"></script>
+<script src="https://teraasupportlab.github.io/sprAAk/sprAAk.js?v=12"></script>
 <button id="spreek">Beluister</button>
 <script>
 document.getElementById('spreek').onclick = async function(){
@@ -30,7 +30,7 @@ en GitHub Pages-publicatie: open/ververs de andere projectpagina.
 
 Bestaande code met SprAAk.speak(tekst,{profile:...}) hoeft voor effecten
 niet verder te wijzigen, mits die de nieuwe sprAAk.js laadt. Verhoog een
-oude versie-query naar v=11 en gebruik published:true wanneer de pagina
+oude versie-query naar v=12 en gebruik published:true wanneer de pagina
 steeds het gepubliceerde profiel moet gebruiken.
 
 Veelvoorkomende bestaande profielcodes (controleer in de Audiostudio):
@@ -62,5 +62,10 @@ werken alleen bij Piper. Browserstemmen kunnen per apparaat verschillen.
 SprAAk.generate levert uitsluitend Piper-samples (ook montage/pre-generatie);
 bij browserprofielen gebruikt het de reservestem en meldt fallback:true.
 Een browserstem kan geen samples leveren om vooraf in het geheugen te bewaren.
-Gebruik v=11 in de andere projecten na publicatie; verouderde scripts ondersteunen
+Gebruik v=12 in de andere projecten na publicatie; verouderde scripts ondersteunen
 geen browserVoice. Geen mp3 of nieuwe modellen.
+
+Centrale uitspraakregel v12: AA wordt gesproken als A, ook in samengestelde woorden.
+Gewone kleine letters aa blijven gelijk. Profielspecifieke uitspraakregels
+worden eerst toegepast; expliciete IPA-invoer blijft ongewijzigd.
+Ververs andere projecten zodat zij de vernieuwde sprAAk.js laden.
