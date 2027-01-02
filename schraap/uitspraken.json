@@ -1,4 +1,1172 @@
 {
   "version": 1,
-  "overrides": {}
+  "overrides": {
+    "Hè hè, doar bende dan! Ik ben schrAAp, de bedrijfsleider. Hier geven we oude computers een twidde kans.": {
+      "pronunciation": "Hèè he, doar bende dan! Ik ben schroap, de bedrijfsleier. Hier givve we ouwe computers un twidde kans.",
+      "rate": null,
+      "approved": true
+    }
+  },
+  "words": {
+    "2": {
+      "pronunciation": "tweeje",
+      "rate": null,
+      "approved": true
+    },
+    "8": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "10": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "11": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "12": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "13": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "14": {
+      "pronunciation": "virtien",
+      "rate": null,
+      "approved": true
+    },
+    "15": {
+      "pronunciation": "veftien",
+      "rate": null,
+      "approved": true
+    },
+    "16": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "17": {
+      "pronunciation": "zeuventien",
+      "rate": null,
+      "approved": true
+    },
+    "18": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "19": {
+      "pronunciation": "niggetien",
+      "rate": null,
+      "approved": true
+    },
+    "20": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "300": {
+      "pronunciation": "driehunderd",
+      "rate": null,
+      "approved": true
+    },
+    "320": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "512": {
+      "pronunciation": "vef honderd en twaaluf",
+      "rate": null,
+      "approved": true
+    },
+    "de": {
+      "pronunciation": "duh",
+      "rate": null,
+      "approved": true
+    },
+    "goed": {
+      "pronunciation": "goe",
+      "rate": null,
+      "approved": true
+    },
+    "werkbon": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "aa": {
+      "pronunciation": "aaaa",
+      "rate": null,
+      "approved": true
+    },
+    "afgehandeld": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "is": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "gewerkt": {
+      "pronunciation": "gewerrukt",
+      "rate": null,
+      "approved": true
+    },
+    "een": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "en": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "onderdelen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "pc": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "klant": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "met": {
+      "pronunciation": "mèè",
+      "rate": null,
+      "approved": true
+    },
+    "pc-001": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "voor": {
+      "pronunciation": "vur",
+      "rate": null,
+      "approved": true
+    },
+    "computers": {
+      "pronunciation": "kompjoeters",
+      "rate": null,
+      "approved": true
+    },
+    "heeft": {
+      "pronunciation": "hit",
+      "rate": null,
+      "approved": true
+    },
+    "het": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "in": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "verwerk": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "aan": {
+      "pronunciation": "oan",
+      "rate": null,
+      "approved": true
+    },
+    "geteste": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "hij": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "maak": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "onderzoek": {
+      "pronunciation": "onderzuuk",
+      "rate": null,
+      "approved": true
+    },
+    "oude": {
+      "pronunciation": "ouwe",
+      "rate": null,
+      "approved": true
+    },
+    "we": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "behuizing": {
+      "pronunciation": "behoizing",
+      "rate": null,
+      "approved": true
+    },
+    "brengt": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "controleer": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "dan": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "eerder": {
+      "pronunciation": "Urder",
+      "rate": null,
+      "approved": true
+    },
+    "gaat": {
+      "pronunciation": "goat",
+      "rate": null,
+      "approved": true
+    },
+    "gb": {
+      "pronunciation": "Gigabait",
+      "rate": null,
+      "approved": true
+    },
+    "geschikt": {
+      "pronunciation": "geskikt",
+      "rate": null,
+      "approved": true
+    },
+    "geven": {
+      "pronunciation": "givve",
+      "rate": null,
+      "approved": true
+    },
+    "hè": {
+      "pronunciation": "he",
+      "rate": null,
+      "approved": true
+    },
+    "herbruikbare": {
+      "pronunciation": "herbruiborre",
+      "rate": null,
+      "approved": true
+    },
+    "ik": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "je": {
+      "pronunciation": "ge",
+      "rate": null,
+      "approved": true
+    },
+    "kans": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "koop": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "leverancier": {
+      "pronunciation": "livveransier",
+      "rate": null,
+      "approved": true
+    },
+    "maximaal": {
+      "pronunciation": "maksimoal",
+      "rate": null,
+      "approved": true
+    },
+    "melding": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "op": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "passende": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "twidde": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "van": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "vergelijk": {
+      "pronunciation": "vergelaik",
+      "rate": null,
+      "approved": true
+    },
+    "vrachtwagen": {
+      "pronunciation": "vrachtwoagge",
+      "rate": null,
+      "approved": true
+    },
+    "ze": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "zelf": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "zijn": {
+      "pronunciation": "zin",
+      "rate": null,
+      "approved": true
+    },
+    "01": {
+      "pronunciation": "nul eenn",
+      "rate": null,
+      "approved": true
+    },
+    "02": {
+      "pronunciation": "nul tweeje",
+      "rate": null,
+      "approved": true
+    },
+    "03": {
+      "pronunciation": "nul drieje",
+      "rate": null,
+      "approved": true
+    },
+    "04": {
+      "pronunciation": "nul viere",
+      "rate": null,
+      "approved": true
+    },
+    "05": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "06": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "07": {
+      "pronunciation": "nul zeuve",
+      "rate": null,
+      "approved": true
+    },
+    "08": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "09": {
+      "pronunciation": "nul nege",
+      "rate": null,
+      "approved": true
+    },
+    "afdrukt": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "afgedankte": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "afgesproken": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "alle": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "alleen": {
+      "pronunciation": "allènig",
+      "rate": null,
+      "approved": true
+    },
+    "apparatuur": {
+      "pronunciation": "apperatuur",
+      "rate": null,
+      "approved": true
+    },
+    "as": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "atx-formaat": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "bedrijfsleider": {
+      "pronunciation": "bedrijfsleier",
+      "rate": null,
+      "approved": true
+    },
+    "beeld": {
+      "pronunciation": "bilt",
+      "rate": null,
+      "approved": true
+    },
+    "begin": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "beginnen": {
+      "pronunciation": "beginne",
+      "rate": null,
+      "approved": true
+    },
+    "begint": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "behandel": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "belt": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "ben": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "bepaal": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "bereken": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "beschadigde": {
+      "pronunciation": "beschaide",
+      "rate": null,
+      "approved": true
+    },
+    "beschikbaar": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "besturingssysteem": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "bevatten": {
+      "pronunciation": "bevatte",
+      "rate": null,
+      "approved": true
+    },
+    "bevindingen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "bewaar": {
+      "pronunciation": "bewoar",
+      "rate": null,
+      "approved": true
+    },
+    "biedt": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "bij": {
+      "pronunciation": "bai",
+      "rate": null,
+      "approved": true
+    },
+    "binnengekomen": {
+      "pronunciation": "binne gekomme",
+      "rate": null,
+      "approved": true
+    },
+    "budget": {
+      "pronunciation": "bud sjet",
+      "rate": null,
+      "approved": true
+    },
+    "complete": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "computer": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "d'r": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "dat": {
+      "pronunciation": "da",
+      "rate": null,
+      "approved": true
+    },
+    "desktop": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "deze": {
+      "pronunciation": "dizze",
+      "rate": null,
+      "approved": true
+    },
+    "doar": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "duizend": {
+      "pronunciation": "duuzunt",
+      "rate": null,
+      "approved": true
+    },
+    "eenvoudig": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "eerste": {
+      "pronunciation": "urste",
+      "rate": null,
+      "approved": true
+    },
+    "eruit": {
+      "pronunciation": "eroit",
+      "rate": null,
+      "approved": true
+    },
+    "gedoan": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "geeft": {
+      "pronunciation": "gifd",
+      "rate": null,
+      "approved": true
+    },
+    "geen": {
+      "pronunciation": "gin",
+      "rate": null,
+      "approved": true
+    },
+    "gekochte": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "gereviseerde": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "haal": {
+      "pronunciation": "hoal",
+      "rate": null,
+      "approved": true
+    },
+    "haands": {
+      "pronunciation": "hands",
+      "rate": null,
+      "approved": true
+    },
+    "haarie": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "help": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "hem": {
+      "pronunciation": "um",
+      "rate": null,
+      "approved": true
+    },
+    "herbruikbaar": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "hergebruik": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "hier": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "houd": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "ijzer": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "jullie": {
+      "pronunciation": "gullie",
+      "rate": null,
+      "approved": true
+    },
+    "kantoor-pc": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "kantoorwerk": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "kast": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "keuze": {
+      "pronunciation": "keus",
+      "rate": null,
+      "approved": true
+    },
+    "kg": {
+      "pronunciation": "kilogram",
+      "rate": null,
+      "approved": true
+    },
+    "klaar": {
+      "pronunciation": "kloar",
+      "rate": null,
+      "approved": true
+    },
+    "koper": {
+      "pronunciation": "kopper",
+      "rate": null,
+      "approved": true
+    },
+    "kunnen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "later": {
+      "pronunciation": "latter",
+      "rate": null,
+      "approved": true
+    },
+    "lever": {
+      "pronunciation": "livver",
+      "rate": null,
+      "approved": true
+    },
+    "ligt": {
+      "pronunciation": "lih",
+      "rate": null,
+      "approved": true
+    },
+    "loop": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "loopt": {
+      "pronunciation": "lopt",
+      "rate": null,
+      "approved": true
+    },
+    "los": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "zonder": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "zo": {
+      "pronunciation": "zoh",
+      "rate": null,
+      "approved": true
+    },
+    "zetten": {
+      "pronunciation": "zettuh",
+      "rate": null,
+      "approved": true
+    },
+    "zes": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "zakelijke": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "wil": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "werkt": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "werkende": {
+      "pronunciation": "werkunde",
+      "rate": null,
+      "approved": true
+    },
+    "werken": {
+      "pronunciation": "werrekuh",
+      "rate": null,
+      "approved": true
+    },
+    "werkbonnen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "welkom": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "weer": {
+      "pronunciation": "wir",
+      "rate": null,
+      "approved": true
+    },
+    "wat": {
+      "pronunciation": "wah",
+      "rate": null,
+      "approved": true
+    },
+    "welke": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "vroag": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "voorraad": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "voordat": {
+      "pronunciation": "vuhrda",
+      "rate": null,
+      "approved": true
+    },
+    "volgens": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "vier": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "verstandig": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "verkoopruimte": {
+      "pronunciation": "verkojpruhmte",
+      "rate": null,
+      "approved": true
+    },
+    "verkoop": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "verhandel": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "verantwoorde": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "veilig": {
+      "pronunciation": "vellig",
+      "rate": null,
+      "approved": true
+    },
+    "vastloopt": {
+      "pronunciation": "vastlopt",
+      "rate": null,
+      "approved": true
+    },
+    "vast": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "vandaag": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "un": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "uit": {
+      "pronunciation": "ojt",
+      "rate": null,
+      "approved": true
+    },
+    "twintig": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "tweede": {
+      "pronunciation": "twidde",
+      "rate": null,
+      "approved": true
+    },
+    "traceerbaar": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "topdesk": {
+      "pronunciation": "topdesk",
+      "rate": null,
+      "approved": true
+    },
+    "toegangspoortbel": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "test": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "terechtkomen": {
+      "pronunciation": "terechtkomme",
+      "rate": null,
+      "approved": true
+    },
+    "teraa-tjes": {
+      "pronunciation": "terraatjus",
+      "rate": null,
+      "approved": true
+    },
+    "te": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "storing": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "stel": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "staat": {
+      "pronunciation": "stih",
+      "rate": null,
+      "approved": true
+    },
+    "ssd": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "spullen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "spanning": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "schrijf": {
+      "pronunciation": "schraif",
+      "rate": null,
+      "approved": true
+    },
+    "schoon": {
+      "pronunciation": "skòn",
+      "rate": null,
+      "approved": true
+    },
+    "prioriteitskeuze": {
+      "pronunciation": "prioriteitskeus",
+      "rate": null,
+      "approved": true
+    },
+    "procedure": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "printer": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "prijs": {
+      "pronunciation": "prais",
+      "rate": null,
+      "approved": true
+    },
+    "poort": {
+      "pronunciation": "port",
+      "rate": null,
+      "approved": true
+    },
+    "planning": {
+      "pronunciation": "plenning",
+      "rate": null,
+      "approved": true
+    },
+    "persoonsgegevens": {
+      "pronunciation": "persoonsgegivves",
+      "rate": null,
+      "approved": true
+    },
+    "overzichtelijk": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "partij": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "opslagschijven": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "opbrengst": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "magazijn": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "markt": {
+      "pronunciation": "mert",
+      "rate": null,
+      "approved": true
+    },
+    "marktprijzen": {
+      "pronunciation": "mertpreize",
+      "rate": null,
+      "approved": true
+    },
+    "materialen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "mee": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "meer": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "meldt": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "minstens": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "moederbord": {
+      "pronunciation": "moeierbort",
+      "rate": null,
+      "approved": true
+    },
+    "moet": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "mooi": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "moeten": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "naast": {
+      "pronunciation": "neffe",
+      "rate": null,
+      "approved": true
+    },
+    "netwerk": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "netwerkverbinding": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "niet": {
+      "pronunciation": "nie",
+      "rate": null,
+      "approved": true
+    },
+    "nieuwe": {
+      "pronunciation": "neije",
+      "rate": null,
+      "approved": true
+    },
+    "nodig": {
+      "pronunciation": "noddig",
+      "rate": null,
+      "approved": true
+    },
+    "noteer": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "of": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "naar": {
+      "pronunciation": "noar",
+      "rate": null,
+      "approved": true
+    },
+    "onder": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "ram": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "regelen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "samen": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    },
+    "scheid": {
+      "pronunciation": "",
+      "rate": null,
+      "approved": true
+    }
+  }
 }

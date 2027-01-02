@@ -174,14 +174,16 @@
       const p=profiles[profile]||{};
       const voice=options.voice||p.voice||'nl_BE-rdh-medium';
       const exact=text && !options.ipa && !options.replacements && voice===p.voice && p.utterances && own(p.utterances,text) ? p.utterances[text] : null;
-      const useSchraap=profile==='schraap'&&text&&!options.ipa&&!options.replacements&&voice===p.voice;
+      const useSchraap=(profile==='schraap'||profile==='haarrie')&&text&&!options.ipa&&!options.replacements&&voice===p.voice;
       const list=useSchraap&&options.sentenceOverrides!==false?await getSchraapSentences():null;
-      const sentence=list?.sentences[text]||null;
+      const sentence=profile==='schraap'?list?.sentences[text]||null:null;
+      // A previously approved whole phrase of hAArrie remains exact; shared words apply elsewhere.
+      const protectedPhrase=profile==='haarrie'&&useSchraap&&schraapTokens(text).length>1&&own(p.replacements||{},text)?p.replacements[text]:'';
       const schraapWords=useSchraap?(own(options,'schraapWordRules')?checkedSchraapWords(options.schraapWordRules):list?.words||Object.create(null)):null;
       const rate=Number(options.rate??sentence?.rate??exact?.rate??p.rate??1);
       if(!own(voices,voice)||!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige stem/snelheid.');
       const browserVoice=browserDescriptor(own(options,'browserVoice')?options.browserVoice:options.voice?null:p.browserVoice);
-      return {voice,browserVoice,rate,sentenceText:sentence?.pronunciation||'',schraapWords,ipa:options.ipa??(sentence?.pronunciation||schraapWords&&own(schraapWords,schraapWordKey(text))?false:exact?.ipa)??false,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
+      return {voice,browserVoice,rate,sentenceText:sentence?.pronunciation||protectedPhrase||'',schraapWords,ipa:options.ipa??(sentence?.pronunciation||schraapWords&&own(schraapWords,schraapWordKey(text))?false:exact?.ipa)??false,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
     }
     async loadVoice(voice){if(this.voice===voice&&this.worker)return 0;const start=performance.now();try{await this.call('load',{voice});this.voice=voice;return performance.now()-start;}catch(e){this.voice=null;throw e;}}
     preload(options={}){return this.enqueue(async token=>{try{this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');const t=performance.now();const v=await awaitBrowserVoice(p.browserVoice);if(token!==this.token)throw Error('Geannuleerd');if(v)return {voice:p.voice,browserVoice:p.browserVoice,backend:'browser',loadMs:performance.now()-t};return {voice:p.voice,backend:'piper',fallback:!!p.browserVoice,loadMs:await this.loadVoice(p.voice)};}finally{this.progress=null;}});}
