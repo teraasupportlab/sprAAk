@@ -234,7 +234,8 @@
       "hèdde": "hèdde",
       "effe": "effe",
       "mèns": "mèns",
-      "Houdoe, tot de volgende keer!": "Houdoe, tot de volgende keer!"
+      "Houdoe, tot de volgende keer!": "Houdoe, tot de volgende keer!",
+      "AA": "A"
     },
     "utterances": {
       "Skôn": {
@@ -390,7 +391,8 @@
     "effect": "radio",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "aadrie": {
@@ -423,7 +425,9 @@
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "AA": "A"
+    }
   },
   "maartin": {
     "image": "assets/robots/maartin.webp",
@@ -441,7 +445,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "haarald": {
@@ -492,7 +497,8 @@
     "effect": "nasal",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "aali": {
@@ -509,7 +515,8 @@
     "effect": "nasal",
     "effectMix": 0.85,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "aarno": {
@@ -526,7 +533,8 @@
     "effect": "cartoon",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "activistaa": {
@@ -545,7 +553,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     },
     "browserVoice": {
       "name": "Google Nederlands",
@@ -603,7 +612,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "autistaa": {
@@ -622,7 +632,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     },
     "browserVoice": {
       "name": "Microsoft Frank - Dutch (Netherlands)",
@@ -646,7 +657,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     },
     "browserVoice": {
       "name": "Microsoft Frank - Dutch (Netherlands)",
@@ -670,7 +682,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "criminaal": {
@@ -706,7 +719,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "dictaator": {
@@ -725,7 +739,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "diplomaat": {
@@ -744,7 +759,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "duurzaam": {
@@ -763,7 +779,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "dyslexiaa": {
@@ -779,7 +796,9 @@
     "expression": "normal",
     "effect": "metal",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "AA": "A"
+    }
   },
   "gebaar": {
     "image": "assets/robots/gebaar.webp",
@@ -814,7 +833,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "hoogbegaafd": {
@@ -831,7 +851,8 @@
     "effect": "clean",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "humaan": {
@@ -847,7 +868,9 @@
     "expression": "normal",
     "effect": "nasal",
     "effectMix": 0.95,
-    "replacements": {}
+    "replacements": {
+      "AA": "A"
+    }
   },
   "journalistaa": {
     "image": "assets/robots/journalistaa.webp",
@@ -863,7 +886,8 @@
     "effect": "nasal",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "magistraat": {
@@ -879,7 +903,9 @@
     "expression": "normal",
     "effect": "giant",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "AA": "A"
+    }
   },
   "mantelzorgaa": {
     "image": "assets/robots/mantelzorgaa.webp",
@@ -894,7 +920,9 @@
     "expression": "normal",
     "effect": "clean",
     "effectMix": 0.65,
-    "replacements": {}
+    "replacements": {
+      "AA": "A"
+    }
   },
   "migraant": {
     "image": "assets/robots/migraant.webp",
@@ -912,7 +940,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "ondernemaar": {
@@ -931,7 +960,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     },
     "browserVoice": {
       "name": "Microsoft Frank - Dutch (Netherlands)",
@@ -1006,7 +1036,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "reclasseraar": {
@@ -1025,7 +1056,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "regenboog": {
@@ -1044,7 +1076,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     },
     "browserVoice": {
       "name": "Google Nederlands",
@@ -1068,7 +1101,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "slachtoffaa": {
@@ -1087,7 +1121,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "werkloozaa": {
@@ -1106,7 +1141,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "chaang": {
@@ -1142,7 +1178,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "klaas": {
@@ -1178,7 +1215,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "saarah": {
@@ -1195,7 +1233,8 @@
     "effect": "radio",
     "effectMix": 0.65,
     "replacements": {
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "jaacob": {
@@ -1330,7 +1369,8 @@
       "Back-up": "Bek up",
       "Servicedesk": "Survis desk",
       "Alarm": "A larm",
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "gast-vrouw": {
@@ -1349,7 +1389,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     }
   },
   "gast-man": {
@@ -1368,7 +1409,8 @@
     "replacements": {
       "Ter AA": "Ter A",
       "AAdje": "Aadje",
-      "sAArtje": "Saartje"
+      "sAArtje": "Saartje",
+      "AA": "A"
     },
     "browserVoice": {
       "name": "Microsoft Frank - Dutch (Netherlands)",
@@ -1392,7 +1434,8 @@
     "replacements": {
       "mAAx": "Max",
       "ChAAtgpt": "Chat GPT",
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "sjaak": {
@@ -1411,7 +1454,8 @@
     "replacements": {
       "sjAAk": "Sjaak",
       "Uit-elkAAr": "Uit elkaar",
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "shaarlok": {
@@ -1430,7 +1474,8 @@
     "replacements": {
       "shAArlok": "Sjar lok",
       "AchterhAAl": "Achterhaal",
-      "Ter AA": "Ter A"
+      "Ter AA": "Ter A",
+      "AA": "A"
     }
   },
   "cameraa": {
@@ -1447,7 +1492,369 @@
     "effect": "robot",
     "effectMix": 0.2,
     "replacements": {
-      "CamerAA": "Camera"
+      "CamerAA": "Camera",
+      "AA": "A"
+    }
+  },
+  "schraap": {
+    "image": "assets/robots/schraap.webp",
+    "approved": false,
+    "name": "schrAAp",
+    "project": "Twidde hAAnds",
+    "voice": "nl_NL-alex-medium",
+    "rate": 0.8,
+    "pitch": -1,
+    "volume": 1,
+    "expression": "normal",
+    "effect": "clean",
+    "effectMix": 0.55,
+    "replacements": {
+      "Houdoe": "houwdoe",
+      "houdoe": "houwdoe",
+      "skôn": "schôn",
+      "Skôn": "schôn",
+      "Kei": "kaaai",
+      "kei": "kaaai",
+      "Gij": "gaai",
+      "gij": "gaai",
+      "ge": "guh",
+      "Ge": "guh",
+      "bèkske": "bèèkskuh",
+      "Bèkske": "bèèkskuh",
+      "Nie": "nie",
+      "hedde gij": "hèdde gei",
+      "Helmond": "Hellimond",
+      "Wa zedde gij aan ’t doen?": "Wa zedde gij aan ut doen?",
+      "Da is kei skôn!": "Da is kai skôn!",
+      "Zulle we een bèkske koffie doen?": "Zulle we een bèckskuh koffie doen?",
+      "Ik ga efkes naar de stad.": "Ik ga èffkus naar de stad.",
+      "Goeiemerrege": "goeiemèhrgge",
+      "Hoest?": "Hoest?",
+      "Tot seffens": "Tot sèffens",
+      "Ha, kom d’r moar in!": "Ha, kom d’r moar in!",
+      "Menneke": "Mènnukè",
+      "Un bietje": "een bietje",
+      "Durske": "Durrske",
+      "Wa": "wha",
+      "wa": "wha",
+      "Gin": "Ghiin",
+      "Aon": "àn",
+      "Worstenbrôôjke": "Worstebreujke",
+      "Karnaval": "Karnaval",
+      "Bèkske koffie": "Bèèkskuh koffie",
+      "Gezellig mi mekaor": "Gezellig mih mukaor",
+      "Kèrremis": "Kèrremis",
+      "Hellemond": "Helliemond",
+      "Oeteldonk": "Oeteldonk",
+      "Kruikenstad": "Kruikestad",
+      "Lampegat": "Lampegat",
+      "Kielegat": "Kielegat",
+      "Luste koffie?": "Lussstte koffie?",
+      "Kom d’r bij": "Kom d’r bai",
+      "Zitte goed zo?": "Zittuh goe zo?",
+      "Nog un bèkske?": "Nog un Bèèkskuh ?",
+      "Dank oe wel": "Dank oe wel",
+      "Dè kumt goe": "Dèh kumpt goe",
+      "Doe mar rustig aon": "Doe mar rustig an",
+      "Dè’s keiskôn!": "Dès kaeiskôn!",
+      "Ge wit mar nooit": "geh wit mar noit",
+      "Hedde dè gezien?": "Hedde dèh gezien?",
+      "Wa hedde nôdig?": "Wa hèèdde noddig?",
+      "Ik snap d’r ginne zak van": "Ik snap d’r ginne zak van",
+      "Dè kunde gij wel": "Dèh kunde gaij wel",
+      "Dè hoeft nie": "Dèh hoef nie",
+      "Houdoe en bedankt!": "Houdoe en bedààankt",
+      "Houdoe en bedààankt!": "Houdoe en bedààankt",
+      "Goeienaovend": "Goejenaovend",
+      "Goeienavend": "Goejenaovend",
+      "Goeiemiddàg": "Goeiemiddàg",
+      "Hoe is ’t?": "Hoest?",
+      "Hoe ist ermee?": "Hoest",
+      "Oe hè’k lang nie gezien!": "Oe hèk lang nie gezien!",
+      "Alles kits, jong?": "Alles kits jong?",
+      "Tot zo dalijk": "Tot zuhbiet",
+      "Hou oe goed": "Hou oe goed",
+      "Slaop lekker, hè": "Slop lèkker hèè",
+      "Kom binne, jong": "Kom binne jong",
+      "Skôn dè ge d’r bent": "Skôn dè gai d’r bent",
+      "Wa skôn dè ge komt!": "Wah skôn dè gai komt!",
+      "Gaode mee?": "Godde meej?",
+      "Ik zie oe nog wel": "Ik zie oe nog wel",
+      "Tot merge": "Tot mèhrruge",
+      "Tot d’n volgende keer": "Tot zuhbiet",
+      "Ajuu, hè!": "Ajuu hèj",
+      "Goeiedag saome": "Goeiendag saome",
+      "Hoe hedde ’t?": "Hoe hedde ’t?",
+      "Doe ze thuis de groete": "Doeze thoiis de groete",
+      "Unne achterbakse": "een achterbakse",
+      "Erpel": "èhrpul",
+      "Pèèrd": "Pèèrd",
+      "Kènder": "Keinder",
+      "Vur": "Veur",
+      "Achterum": "Achteruhm",
+      "Boks": "Boks",
+      "Blaag": "Bloaoag",
+      "Smoel": "Smoel",
+      "Unne knoepert": "Uhne knoepert",
+      "Snotjong": "Snotjong",
+      "Mupke": "Mupke",
+      "Kèèl": "Kèèl",
+      "Mik": "Mik",
+      "Pèkske": "Pèkske",
+      "Schoeffel": "Skoeffuhl",
+      "Pruuke": "Pruuke",
+      "Unne bult": "Uhne bult",
+      "Gère": "Gèère",
+      "nie": "nie",
+      "Mar": "Mar",
+      "Oe": "Oeh",
+      "Ons mam": "smam",
+      "Ons pap": "spap",
+      "Dè": "Dèh",
+      "D’n": "Dun",
+      "Unne": "Uhnnuh",
+      "Ut": "Uht",
+      "Mi": "Mee",
+      "Vandaog": "Vandaog",
+      "Merge": "Mèhruhguh",
+      "Gistere": "Gistere",
+      "Efkes": "Efkuhs",
+      "Seffens": "Seffuhs",
+      "Allee": "Allee",
+      "Nouw": "Nouw",
+      "Hedde": "Hedde",
+      "Bende": "Bènduh",
+      "Kunde": "Kunduh",
+      "Boeremoes mi worst": "Boeruhmoes mi worst",
+      "Balkenbrij": "Balkenbrij",
+      "Krentemik": "Krentemik",
+      "Koffietoffel": "Koffietoffuhl",
+      "Vlaoj": "Vlaoj",
+      "Kruikenzeiker": "Kruikenzeiker",
+      "Keiebijter": "Kaiebijter",
+      "Boerebrulloft": "Boerebrulloft",
+      "D’n optocht": "Dun optocht",
+      "Dweile": "Dweile",
+      "Dweilorkèst": "Dweilorkèst",
+      "D’n prins van ’t karnaval": "Duhn prins vant karnaval",
+      "Alaaf!": "Ahlaaf",
+      "Zot doen": "Zot doen",
+      "Un fisje bouwe": "uhn fisje bouwen",
+      "Op verziete gaon": "Op vuhziete gaon",
+      "Buurtfist": "Buurtfiistt",
+      "Schuttersgild": "Skhuttersgild",
+      "Naor de kèrremis gaon": "Nor de kèrhmuhs gaon",
+      "Brabans bont": "Brabans bont",
+      "’t Hout": "’t Hout",
+      "De Peel": "De Peel",
+      "’t Land van Cuijk": "’t Land van Cuuk",
+      "De Meierij": "De Meierij",
+      "De Kempen": "De Kempen",
+      "De Baronie": "De Baronie",
+      "Krabbegat": "Krabbegat",
+      "Tullepetaonestad": "Tulleppettaanestad",
+      "Pierewaaiers": "Pierewaaiers",
+      "Kuussegat": "Kuussegat",
+      "Papgat": "Papgat",
+      "Heesch": "His",
+      "Cuuk": "Cuuk",
+      "Boxmeer": "Boxmeer",
+      "Mill": "Mill",
+      "Wanroij": "Wanroij",
+      "Grave": "Graave",
+      "De Maaskant": "De Maaaskant",
+      "Den Bosch": "Den Bosch",
+      "Hertog Jan": "Hertog Jan",
+      "Wilde wa drinke?": "Wilde wah drinke?",
+      "Hedde honger?": "Hedde honger?",
+      "Vat mar wa": "Vat mar wah",
+      "Schuif mar aon": "Schuf mar an",
+      "Za’k inschenke?": "Zak insgenke?",
+      "Mi melk?": "Mih melk?",
+      "Gin suiker, hè": "gihn suiker hè",
+      "Ge mot wa ete": "Guhh mot wah èètuh",
+      "Is ’t lekker?": "Ist lekker?",
+      "Dè lust ik nie": "Dèh lus ik nie",
+      "Nog wa d’rbij?": "Nog wah duhrbij?",
+      "Dè smèkt goe!": "Dèh smekt goe",
+      "Ik zit hartstikke vol": "Ik zit hartstikke vol",
+      "Vat nog un stukske": "Vat nog een stukske",
+      "Dè is vur oe": "Dèh is vuhr oeh",
+      "Ik reken wel af, jong": "Ik reken wel af jong",
+      "Wa kost dè?": "Wa kost dèh?",
+      "Laot mar zitte": "Loht mahr zitten",
+      "Smakelijk, hè!": "Smakelijk hè",
+      "Ge zijt bedankt": "Guh zet bedankt",
+      "Dè’s aandere koek": "Dès aandere koek",
+      "Ge mot nie mauwe": "Ge mot nie mauhe",
+      "Dè scheelt unne slok op unne borrel": "Deh scheelt uhne slok op uhne borrel",
+      "Ge valt mi oewe neus in de botter": "Ge valt mi oewe neus in de botter",
+      "Dè lôpt wel los": "Dèh lôpt wel los",
+      "Nie ouwehoere, mar aonpakke": "Nie ouwehoere, mar annpakke",
+      "Ge kunt de pot op": "Guh kunt de pot op",
+      "Dè slaot nèrgens op": "Dèh sloat nèrgens op",
+      "Doe nie zo flauw, jong": "Doe nie zo flauw jong",
+      "Ge bent toch nie van suiker!": "Ge bent toch nie van suuker",
+      "Dè zit wel snor": "Dèh zit wel snor",
+      "Ge mot ’t mar treffe": "Ge mot uht mar treffe",
+      "Dè’s gin doen": "Dès gihn doen",
+      "Ge hèt gelijk": "Guh hèt gelijk",
+      "Dè valt nog mee": "Dèh valt nog mee",
+      "Ik ben bekaf, jong": "Ik ben bèèèhkaf jong",
+      "Dè’s sunt": "Deh is suhnd",
+      "Ge mot ’t nie zo bont make": "Ge mot ut nie zo bont makke",
+      "Ik hou m’n klep wel": "Ik hou m’n klep wel",
+      "Dè is toch wa!": "Dèh is toch wah",
+      "Wa bende aon ’t doen?": "Wa bende ant doen?",
+      "Wa’s d’r kepot?": "Wa’s dur kuhpot?",
+      "Za’k oe efkes helpe?": "Zak oeh effuhs helpe?",
+      "Ik zal ’ns efkes kijke": "Ik zal us efkuhs kijke",
+      "Doet-ie ’t wir?": "Doet-ie ’t wir?",
+      "Hij doet ’t nie": "Hij doeg ’t nie",
+      "Zet ’m mar uit": "Zet uhm mar oit",
+      "Zet ’m wir aon": "Zet 'm wir an",
+      "Wa bedoelde gij?": "Wa bedoelde gij?",
+      "Kunde mij dè uitlegge?": "Kunde mij dè uitlegge?",
+      "Ik wit ’t nie": "Ik wit ’t nie",
+      "Wacht efkes": "Wacht efkuhs",
+      "Ik kom d’r aon": "Ik kom d’r aon",
+      "Hier moete zijn": "Hier moete zin",
+      "Wa hedde gedaon?": "Wa hedde gedaon?",
+      "Dè hedde goe gedaon!": "Dè hedde goe gedaon!",
+      "Ik ben zo klaor": "Ik ben zo kloar",
+      "We gaon beginne": "We gaon beginne",
+      "Tot merge op school": "Tot merrehghe op skool",
+      "Lèère praote mi hAArrie": "Lèère praote mie harrie",
+      "da": "da",
+      "pilske": "pilske",
+      "hèdde": "hèdde",
+      "effe": "effe",
+      "mèns": "mèns",
+      "Houdoe, tot de volgende keer!": "Houdoe, tot de volgende keer!",
+      "AA": "A",
+      "schrAAp": "schraap"
+    },
+    "utterances": {
+      "Skôn": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "skôn": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Kei": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "kei": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Gij": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "gij": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Wa": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "wa": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Gin": {
+        "rate": 0.7,
+        "ipa": false
+      },
+      "Wa skôn dè ge komt!": {
+        "rate": 0.7,
+        "ipa": false
+      },
+      "Ajuu, hè!": {
+        "rate": 0.7,
+        "ipa": false
+      },
+      "Goeiedag saome": {
+        "rate": 0.7,
+        "ipa": false
+      },
+      "Pèèrd": {
+        "rate": 0.7,
+        "ipa": false
+      },
+      "Snotjong": {
+        "rate": 0.7,
+        "ipa": false
+      },
+      "Bèkske": {
+        "rate": 0.75,
+        "ipa": false
+      },
+      "bèkske": {
+        "rate": 0.75,
+        "ipa": false
+      },
+      "Nie": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "nie": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "da": {
+        "rate": 1,
+        "ipa": false
+      },
+      "pilske": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "hèdde": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "hedde gij": {
+        "rate": 1,
+        "ipa": false
+      },
+      "effe": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "mèns": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Helmond": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Wa zedde gij aan ’t doen?": {
+        "rate": 0.75,
+        "ipa": false
+      },
+      "Da is kei skôn!": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Zulle we een bèkske koffie doen?": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Ik ga efkes naar de stad.": {
+        "rate": 0.85,
+        "ipa": false
+      },
+      "Houdoe, tot de volgende keer!": {
+        "rate": 1,
+        "ipa": false
+      }
     }
   }
 }
