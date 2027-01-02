@@ -105,8 +105,23 @@
   // AA is the Ter AA brand spelling. Keep displayed text and explicit phonetics intact.
   function pronunciationText(text,p,options){
     if(options.ipa)return text;
-    const spoken=replaceWords(text,p.replacements);
+    const spoken=p.sentenceText||replaceWords(text,p.replacements);
     return p.ipa?spoken:spoken.replace(/AA/g,'A');
+  }
+  // Goedgekeurde zinnen voor schrAAp: een afzonderlijke centrale lijst.
+  // Een ontbrekende of ongeldige lijst blokkeert de normale Piper-stem niet.
+  let schraapSentencePromise;
+  function getSchraapSentences(){
+    if(!schraapSentencePromise)schraapSentencePromise=fetch(new URL('schraap/uitspraken.json',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Zinnenlijst niet beschikbaar');return r.json();}).then(data=>{
+      if(!data||data.version!==1||!data.overrides||typeof data.overrides!=='object'||Array.isArray(data.overrides))throw Error('Ongeldige zinnenlijst');
+      const valid=Object.create(null);
+      for(const [text,v] of Object.entries(data.overrides)){
+        if(text.length>500||!v||v.approved!==true||typeof v.pronunciation!=='string'||v.pronunciation.length>500||!(v.rate===null||(Number.isFinite(v.rate)&&v.rate>=.65&&v.rate<=1.35)))continue;
+        valid[text]={pronunciation:v.pronunciation.trim(),rate:v.rate};
+      }
+      return valid;
+    }).catch(()=>Object.create(null));
+    return schraapSentencePromise;
   }
   class Client {
     constructor(){this.worker=null;this.pending=new Map();this.serial=Promise.resolve();this.next=0;this.token=0;this.voice=null;this.audio=null;this.playback=null;this.progress=null;}
@@ -129,10 +144,11 @@
       const p=profiles[profile]||{};
       const voice=options.voice||p.voice||'nl_BE-rdh-medium';
       const exact=text && !options.ipa && !options.replacements && voice===p.voice && p.utterances && own(p.utterances,text) ? p.utterances[text] : null;
-      const rate=Number(options.rate??exact?.rate??p.rate??1);
+      const sentence=profile==='schraap'&&text&&options.sentenceOverrides!==false&&!options.ipa&&!options.replacements&&voice===p.voice?(await getSchraapSentences())[text]:null;
+      const rate=Number(options.rate??sentence?.rate??exact?.rate??p.rate??1);
       if(!own(voices,voice)||!Number.isFinite(rate)||rate<.65||rate>1.35)throw Error('Ongeldige stem/snelheid.');
       const browserVoice=browserDescriptor(own(options,'browserVoice')?options.browserVoice:options.voice?null:p.browserVoice);
-      return {voice,browserVoice,rate,ipa:options.ipa??exact?.ipa??false,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
+      return {voice,browserVoice,rate,sentenceText:sentence?.pronunciation||'',ipa:options.ipa??(sentence?.pronunciation?false:exact?.ipa)??false,...tuning({...p,...options}),replacements:options.replacements||p.replacements||{}};
     }
     async loadVoice(voice){if(this.voice===voice&&this.worker)return 0;const start=performance.now();try{await this.call('load',{voice});this.voice=voice;return performance.now()-start;}catch(e){this.voice=null;throw e;}}
     preload(options={}){return this.enqueue(async token=>{try{this.progress=options.onProgress;const p=await this.resolve(options);if(token!==this.token)throw Error('Geannuleerd');const t=performance.now();const v=await awaitBrowserVoice(p.browserVoice);if(token!==this.token)throw Error('Geannuleerd');if(v)return {voice:p.voice,browserVoice:p.browserVoice,backend:'browser',loadMs:performance.now()-t};return {voice:p.voice,backend:'piper',fallback:!!p.browserVoice,loadMs:await this.loadVoice(p.voice)};}finally{this.progress=null;}});}

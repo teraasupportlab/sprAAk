@@ -1,4 +1,4 @@
-/* BrAAbans v7 + 20 Piper-testuitspraken. */
+/* 212 gepubliceerde, goedgekeurde Alex-uitspraken uit hAArrie. */
 window.BRAABANS_DATA = [
   {
     "id": 1,
@@ -36,10 +36,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "goeiemèregge",
+        "pronunciation": "goeiemèhrgge",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -54,7 +54,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hoest?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -69,7 +69,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Tot sèffens",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -84,7 +84,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ha, kom d’r moar in!",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -136,7 +136,7 @@ window.BRAABANS_DATA = [
         "approved": false
       },
       "nl_NL-alex-medium": {
-        "pronunciation": "kaai",
+        "pronunciation": "kaaai",
         "rate": 0.85,
         "ipa": false,
         "approved": true
@@ -152,10 +152,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Menneke",
+        "pronunciation": "Mènnukè",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -170,7 +170,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "een bietje",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -182,10 +182,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Durske",
+        "pronunciation": "Durrske",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -209,7 +209,7 @@ window.BRAABANS_DATA = [
         "approved": false
       },
       "nl_NL-alex-medium": {
-        "pronunciation": "geijh",
+        "pronunciation": "gaai",
         "rate": 0.85,
         "ipa": false,
         "approved": true
@@ -267,7 +267,7 @@ window.BRAABANS_DATA = [
       "nl_NL-alex-medium": {
         "pronunciation": "wha",
         "rate": 0.85,
-        "ipa": true,
+        "ipa": false,
         "approved": true
       }
     },
@@ -281,10 +281,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ghin",
-        "rate": 0.8,
+        "pronunciation": "Ghiin",
+        "rate": 0.7,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -299,7 +299,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "àn",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -311,10 +311,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Worstebrôôjke",
+        "pronunciation": "Worstebreujke",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -329,7 +329,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Karnaval",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -341,10 +341,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Bèkske koffie",
+        "pronunciation": "Bèèkskuh koffie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -356,10 +356,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Gezellig me mekaor",
+        "pronunciation": "Gezellig mih mukaor",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -374,7 +374,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kèrremis",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -386,10 +386,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Hellimond",
+        "pronunciation": "Helliemond",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -404,7 +404,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Oeteldonk",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -419,7 +419,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kruikestad",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -434,7 +434,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Lampegat",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -449,7 +449,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kielegat",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -461,10 +461,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Luste koffie?",
+        "pronunciation": "Lussstte koffie?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -479,7 +479,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kom d’r bai",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -491,10 +491,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Zitte goed zo?",
+        "pronunciation": "Zittuh goe zo?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -506,10 +506,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Nog un bèkske?",
+        "pronunciation": "Nog un Bèèkskuh ?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -524,7 +524,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dank oe wel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -536,10 +536,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dèh kumt goe",
+        "pronunciation": "Dèh kumpt goe",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -554,7 +554,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Doe mar rustig an",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -566,10 +566,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dè’s keiskôn!",
+        "pronunciation": "Dès kaeiskôn!",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -584,7 +584,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "geh wit mar noit",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -596,10 +596,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Hedde dè gezien?",
+        "pronunciation": "Hedde dèh gezien?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -611,10 +611,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Wa hedde noddig?",
+        "pronunciation": "Wa hèèdde noddig?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -629,7 +629,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik snap d’r ginne zak van",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -641,10 +641,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dèh kunde gij wel",
+        "pronunciation": "Dèh kunde gaij wel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -659,7 +659,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dèh hoef nie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -671,10 +671,10 @@ window.BRAABANS_DATA = [
     "region": "Algemeen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Houdoe en bedankt",
+        "pronunciation": "Houdoe en bedààankt",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -686,10 +686,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Goeienavend",
+        "pronunciation": "Goejenaovend",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -704,7 +704,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Goeiemiddàg",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -719,7 +719,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hoest?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -734,7 +734,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hoest",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -746,10 +746,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Oe hè’k lang nie gezien!",
+        "pronunciation": "Oe hèk lang nie gezien!",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -761,10 +761,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Alles kits, jong?",
+        "pronunciation": "Alles kits jong?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -776,10 +776,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Tot zo dalijk",
+        "pronunciation": "Tot zuhbiet",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -794,7 +794,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hou oe goed",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -806,10 +806,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Slop lèkker hè",
+        "pronunciation": "Slop lèkker hèè",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -824,7 +824,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kom binne jong",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -839,7 +839,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Skôn dè gai d’r bent",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -851,10 +851,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Wa skôn dè gai komt!",
-        "rate": 0.8,
+        "pronunciation": "Wah skôn dè gai komt!",
+        "rate": 0.7,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -866,10 +866,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Gaode meej?",
+        "pronunciation": "Godde meej?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -884,7 +884,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik zie oe nog wel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -896,10 +896,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Tot merruge",
+        "pronunciation": "Tot mèhrruge",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -911,10 +911,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Tot sebiet",
+        "pronunciation": "Tot zuhbiet",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -926,10 +926,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ajuu hè!",
-        "rate": 0.8,
+        "pronunciation": "Ajuu hèj",
+        "rate": 0.7,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -942,9 +942,9 @@ window.BRAABANS_DATA = [
     "voices": {
       "nl_NL-alex-medium": {
         "pronunciation": "Goeiendag saome",
-        "rate": 0.8,
+        "rate": 0.7,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -959,7 +959,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hoe hedde ’t?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -971,10 +971,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Doe ze thois de groete",
+        "pronunciation": "Doeze thoiis de groete",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -989,7 +989,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "een achterbakse",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1001,10 +1001,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Erpel",
+        "pronunciation": "èhrpul",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1016,10 +1016,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Pèrd",
-        "rate": 0.8,
+        "pronunciation": "Pèèrd",
+        "rate": 0.7,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1034,7 +1034,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Keinder",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1049,7 +1049,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Veur",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1064,7 +1064,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Achteruhm",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1079,7 +1079,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Boks",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1091,10 +1091,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Bloag",
+        "pronunciation": "Bloaoag",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1109,7 +1109,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Smoel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1124,7 +1124,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Uhne knoepert",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1137,9 +1137,9 @@ window.BRAABANS_DATA = [
     "voices": {
       "nl_NL-alex-medium": {
         "pronunciation": "Snotjong",
-        "rate": 0.8,
+        "rate": 0.7,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1154,7 +1154,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Mupke",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1169,7 +1169,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kèèl",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1184,7 +1184,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Mik",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1199,7 +1199,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Pèkske",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1223,7 +1223,7 @@ window.BRAABANS_DATA = [
         "approved": false
       },
       "nl_NL-alex-medium": {
-        "pronunciation": "bekskuh",
+        "pronunciation": "bèèkskuh",
         "rate": 0.75,
         "ipa": false,
         "approved": true
@@ -1239,10 +1239,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Schoeffel",
+        "pronunciation": "Skoeffuhl",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1257,7 +1257,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Pruuke",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1269,10 +1269,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Unne bult",
+        "pronunciation": "Uhne bult",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1284,10 +1284,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Gère",
+        "pronunciation": "Gèère",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1330,7 +1330,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Mar",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1342,10 +1342,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Oe",
+        "pronunciation": "Oeh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1360,7 +1360,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "smam",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1375,7 +1375,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "spap",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1387,10 +1387,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dè",
+        "pronunciation": "Dèh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1402,10 +1402,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "D’n",
+        "pronunciation": "Dun",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1420,7 +1420,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Uhnnuh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1435,7 +1435,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Uht",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1450,7 +1450,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Mee",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1465,7 +1465,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Vandaog",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1477,10 +1477,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Mèhrehge",
+        "pronunciation": "Mèhruhguh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1495,7 +1495,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Gistere",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1507,10 +1507,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Efkes",
+        "pronunciation": "Efkuhs",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1522,10 +1522,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Seffes",
+        "pronunciation": "Seffuhs",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1540,7 +1540,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Allee",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1555,7 +1555,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Nouw",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1570,7 +1570,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hedde",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1582,10 +1582,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Bende",
+        "pronunciation": "Bènduh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1597,10 +1597,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Kunde",
+        "pronunciation": "Kunduh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1615,7 +1615,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Boeruhmoes mi worst",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1630,7 +1630,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Balkenbrij",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1645,7 +1645,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Krentemik",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1657,10 +1657,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Koffietoffel",
+        "pronunciation": "Koffietoffuhl",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1672,10 +1672,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Vlaij",
+        "pronunciation": "Vlaoj",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1690,7 +1690,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kruikenzeiker",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1702,10 +1702,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Keiebijter",
+        "pronunciation": "Kaiebijter",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1720,7 +1720,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Boerebrulloft",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1732,10 +1732,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "D’n optocht",
+        "pronunciation": "Dun optocht",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1750,7 +1750,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dweile",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1765,7 +1765,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dweilorkèst",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1777,10 +1777,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "D’n prins van ’t karnaval",
+        "pronunciation": "Duhn prins vant karnaval",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1792,10 +1792,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Alaaf!",
+        "pronunciation": "Ahlaaf",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1810,7 +1810,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Zot doen",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1822,10 +1822,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Een fisje bouwen",
+        "pronunciation": "uhn fisje bouwen",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1837,10 +1837,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Op verziete gaon",
+        "pronunciation": "Op vuhziete gaon",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1852,10 +1852,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Buurtfist",
+        "pronunciation": "Buurtfiistt",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1867,10 +1867,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Schuttersgild",
+        "pronunciation": "Skhuttersgild",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1882,10 +1882,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Naor de kèrrehmis gaon",
+        "pronunciation": "Nor de kèrhmuhs gaon",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1900,7 +1900,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Brabans bont",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1915,7 +1915,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "’t Hout",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1930,7 +1930,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "De Peel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1945,7 +1945,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "’t Land van Cuuk",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1960,7 +1960,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "De Meierij",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1975,7 +1975,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "De Kempen",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -1990,7 +1990,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "De Baronie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2005,7 +2005,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Krabbegat",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2017,10 +2017,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Tulleppettannestad",
+        "pronunciation": "Tulleppettaanestad",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2035,7 +2035,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Pierewaaiers",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2050,7 +2050,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kuussegat",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2065,7 +2065,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Papgat",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2080,7 +2080,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "His",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2095,7 +2095,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Cuuk",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2110,7 +2110,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Boxmeer",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2125,7 +2125,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Mill",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2140,7 +2140,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Wanroij",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2152,10 +2152,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Grave",
+        "pronunciation": "Graave",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2167,10 +2167,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "De Maaskant",
+        "pronunciation": "De Maaaskant",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2185,7 +2185,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Den Bosch",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2200,7 +2200,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hertog Jan",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2215,7 +2215,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Wilde wah drinke?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2230,7 +2230,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hedde honger?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2245,7 +2245,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Vat mar wah",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2260,7 +2260,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Schuf mar an",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2275,7 +2275,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Zak insgenke?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2290,7 +2290,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Mih melk?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2305,7 +2305,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "gihn suiker hè",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2317,10 +2317,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Guhh mot wah ètuh",
+        "pronunciation": "Guhh mot wah èètuh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2335,7 +2335,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ist lekker?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2347,10 +2347,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dèh lust ik nie",
+        "pronunciation": "Dèh lus ik nie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2362,10 +2362,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Nog wah d’rbij?",
+        "pronunciation": "Nog wah duhrbij?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2380,7 +2380,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dèh smekt goe",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2395,7 +2395,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik zit hartstikke vol",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2410,7 +2410,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Vat nog een stukske",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2425,7 +2425,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dèh is vuhr oeh",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2440,7 +2440,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik reken wel af jong",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2455,7 +2455,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Wa kost dèh?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2467,10 +2467,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Laot mar zitten",
+        "pronunciation": "Loht mahr zitten",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2482,10 +2482,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Smakelijk hè!",
+        "pronunciation": "Smakelijk hè",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2500,7 +2500,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Guh zet bedankt",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2512,10 +2512,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dè’s aandere koek",
+        "pronunciation": "Dès aandere koek",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2527,10 +2527,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ge mot nie mauwe",
+        "pronunciation": "Ge mot nie mauhe",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2545,7 +2545,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Deh scheelt uhne slok op uhne borrel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2560,7 +2560,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ge valt mi oewe neus in de botter",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2572,10 +2572,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dè lôpt wel los",
+        "pronunciation": "Dèh lôpt wel los",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2590,7 +2590,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Nie ouwehoere, mar annpakke",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2605,7 +2605,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Guh kunt de pot op",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2620,7 +2620,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dèh sloat nèrgens op",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2635,7 +2635,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Doe nie zo flauw jong",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2647,10 +2647,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ge bent toch nie van suiker!",
+        "pronunciation": "Ge bent toch nie van suuker",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2662,10 +2662,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dè zit wel snor",
+        "pronunciation": "Dèh zit wel snor",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2680,7 +2680,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ge mot uht mar treffe",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2692,10 +2692,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Dè’s gihn doen",
+        "pronunciation": "Dès gihn doen",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2707,10 +2707,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Guh het gelijk",
+        "pronunciation": "Guh hèt gelijk",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2725,7 +2725,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dèh valt nog mee",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2737,10 +2737,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ik ben bekaf jong",
+        "pronunciation": "Ik ben bèèèhkaf jong",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2755,7 +2755,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Deh is suhnd",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2770,7 +2770,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ge mot ut nie zo bont makke",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2785,7 +2785,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik hou m’n klep wel",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2800,7 +2800,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dèh is toch wah",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2812,10 +2812,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Wa bende an 't doen?",
+        "pronunciation": "Wa bende ant doen?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2827,10 +2827,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Wa’s d’r kepot?",
+        "pronunciation": "Wa’s dur kuhpot?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2842,10 +2842,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Zak oe effes helpe?",
+        "pronunciation": "Zak oeh effuhs helpe?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2857,10 +2857,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ik zal us efkes kijke",
+        "pronunciation": "Ik zal us efkuhs kijke",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2875,7 +2875,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Doet-ie ’t wir?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2890,7 +2890,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hij doeg ’t nie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2905,7 +2905,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Zet uhm mar oit",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2920,7 +2920,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Zet 'm wir an",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2935,7 +2935,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Wa bedoelde gij?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2950,7 +2950,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Kunde mij dè uitlegge?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2965,7 +2965,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik wit ’t nie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2977,10 +2977,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Wacht efkes",
+        "pronunciation": "Wacht efkuhs",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -2995,7 +2995,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Ik kom d’r aon",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3010,7 +3010,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Hier moete zin",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3025,7 +3025,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Wa hedde gedaon?",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3040,7 +3040,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "Dè hedde goe gedaon!",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3052,10 +3052,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Ik ben zo klaor",
+        "pronunciation": "Ik ben zo kloar",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3070,7 +3070,7 @@ window.BRAABANS_DATA = [
         "pronunciation": "We gaon beginne",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3082,10 +3082,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Tot merreghe op school",
+        "pronunciation": "Tot merrehghe op skool",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3097,10 +3097,10 @@ window.BRAABANS_DATA = [
     "region": "Nog te bepalen",
     "voices": {
       "nl_NL-alex-medium": {
-        "pronunciation": "Lèère praote mie hArie",
+        "pronunciation": "Lèère praote mie harrie",
         "rate": 0.8,
         "ipa": false,
-        "approved": false
+        "approved": true
       }
     }
   },
@@ -3206,7 +3206,7 @@ window.BRAABANS_DATA = [
         "approved": false
       },
       "nl_NL-alex-medium": {
-        "pronunciation": "hedde gei",
+        "pronunciation": "hèdde gei",
         "rate": 1,
         "ipa": false,
         "approved": true

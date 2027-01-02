@@ -1498,16 +1498,16 @@
   },
   "schraap": {
     "image": "assets/robots/schraap.webp",
-    "approved": false,
+    "approved": true,
     "name": "schrAAp",
     "project": "Twidde hAAnds",
     "voice": "nl_NL-alex-medium",
-    "rate": 0.8,
-    "pitch": -1,
-    "volume": 1,
+    "rate": 0.65,
+    "pitch": -4,
+    "volume": 1.1,
     "expression": "normal",
-    "effect": "clean",
-    "effectMix": 0.55,
+    "effect": "giant",
+    "effectMix": 0.2,
     "replacements": {
       "Houdoe": "houwdoe",
       "houdoe": "houwdoe",
@@ -1855,6 +1855,7 @@
         "rate": 1,
         "ipa": false
       }
-    }
+    },
+    "approvedAt": "2027-01-02T09:49:38.978Z"
   }
 }

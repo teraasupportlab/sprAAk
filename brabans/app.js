@@ -5,6 +5,8 @@ const KEY='braabans-piper-test-v2', OLD_KEY='braabans-piper-test-v1', CACHE='spr
 const norm=s=>String(s??'').normalize('NFC').toLocaleLowerCase('nl').replace(/’/g,"'").trim();
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch{return {};}};
 const saved=read(KEY),legacy=read(OLD_KEY);
+const restoreAlex=saved.centralRestore!==1;
+if(restoreAlex&&saved.items?.length){try{localStorage.setItem(KEY+'-backup-voor-centraal-herstel',JSON.stringify(saved));}catch{}}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const byId=new Map((saved.items||[]).map(a=>[a.id,a]));
 const byWord=new Map((legacy.items||[]).map(a=>[norm(a.spelling),a]));
@@ -12,13 +14,14 @@ const state=window.BRAABANS_DATA.map(base=>{
  const a=clone(base),old=byWord.get(norm(a.spelling)),current=byId.get(a.id);
  if(old?.voices){for(const [v,r] of Object.entries(old.voices)){if(!a.voices[v]?.approved)a.voices[v]=clone(r);}}
  if(current){a.spelling=typeof current.spelling==='string'?current.spelling:a.spelling;a.voices={...a.voices,...clone(current.voices||{})};}
+ if(restoreAlex&&base.voices[DEFAULT_VOICE]?.approved){a.spelling=base.spelling;a.voices[DEFAULT_VOICE]=clone(base.voices[DEFAULT_VOICE]);}
  return a;
 });
 let idx=Math.max(0,state.findIndex(a=>a.id===saved.selectedId)),busy=false,worker,req=0,pending=new Map(),loadedVoice=null,audioCtx,source,playing=false,heard=null;
 const voice=()=>$('voice').value;
 const item=()=>state[idx];
 function entry(i=idx){const it=state[i];return it.voices[voice()] ||= {pronunciation:it.defaultPronunciation,rate:voice()===DEFAULT_VOICE?DEFAULT_RATE:1,ipa:false,approved:false};}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({voice:voice(),selectedId:item().id,items:state}));}catch(e){status('Opslaan lokaal mislukt; exporteer je correcties. '+e.message,true);}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({centralRestore:1,voice:voice(),selectedId:item().id,items:state}));}catch(e){status('Opslaan lokaal mislukt; exporteer je correcties. '+e.message,true);}}
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 function signature(){return JSON.stringify([voice(),idx,item().spelling,entry().pronunciation,entry().rate,entry().ipa]);}
 function visibleIndices(){
@@ -58,7 +61,7 @@ async function play(){if(busy)return;const a=entry();const text=a.pronunciation.
   source=audioCtx.createBufferSource();source.buffer=buffer;source.connect(audioCtx.destination);source.onended=()=>{playing=false;source=null;buttons();};source.start();
   $('reactTime').textContent=sec(performance.now()-start);playing=true;heard=signature();status('Afgespeeld met Piper. Klopt de uitspraak? Geef je goedkeuring.');
 }catch(e){status('Afspelen mislukt: '+e.message,true);}finally{busy=false;buttons();}}
-$('voice').value=Array.from($('voice').options).some(o=>o.value===saved.voice)?saved.voice:DEFAULT_VOICE;
+$('voice').value=restoreAlex?DEFAULT_VOICE:Array.from($('voice').options).some(o=>o.value===saved.voice)?saved.voice:DEFAULT_VOICE;
 if(!saved.selectedId)idx=Math.max(0,state.findIndex((_,i)=>!entry(i).approved));
 $('voice').onchange=()=>{stopAudio();heard=null;$('loadTime').textContent='—';$('genTime').textContent='—';$('reactTime').textContent='—';persist();render();status('Andere stem geselecteerd.');};
 for(const id of ['spelling','pronunciation','rate','ipa'])$(id).addEventListener('input',edit);
@@ -69,4 +72,4 @@ function filter(){const visible=visibleIndices();if(visible.length&&!visible.inc
 $('search').oninput=filter;$('pendingOnly').onchange=filter;
 $('clear').onclick=async()=>{if(busy||!confirm('Alle Piper-stemmodellen voor deze testpagina uit de browsercache verwijderen? Correcties blijven bewaard.'))return;stopAudio();terminate();try{await caches.delete(CACHE);await caches.delete('sprAAk-selfhost-v1');$('loadTime').textContent='—';await cacheStatus();status('Stemcache gewist.');}catch(e){status('Cache wissen mislukt: '+e.message,true);}};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({format:'braabans-piper-test-v2',exportedAt:new Date().toISOString(),selectedVoice:voice(),items:state},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='braabans-piper-uitspraak.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-render();cacheStatus();$('list').querySelector('[data-index="'+idx+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'});if(!window.isSecureContext||location.protocol==='file:')status('Open deze pagina via HTTPS (GitHub Pages) of localhost, niet als lokaal bestand.',true);
+render();if(restoreAlex){persist();status('Alle centraal goedgekeurde Alex-uitspraken zijn hersteld.');}cacheStatus();$('list').querySelector('[data-index="'+idx+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'});if(!window.isSecureContext||location.protocol==='file:')status('Open deze pagina via HTTPS (GitHub Pages) of localhost, niet als lokaal bestand.',true);

@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "source": "schrootplAAts v6.3",
+  "sentences": [
+    {
+      "id": "intro-1",
+      "group": "Introductie",
+      "label": "Welkom bij Twidde hAAnds!",
+      "text": "Hè hè, doar bende dan! Ik ben schrAAp, de bedrijfsleider. Hier geven we oude computers een twidde kans."
+    },
+    {
+      "id": "intro-2",
+      "group": "Introductie",
+      "label": "Een bedrijf runnen",
+      "text": "Ge begint met duizend TerAA-tjes. Onderzoek spullen, test onderdelen, koop verstandig in en verkoop alleen wat goed werkt."
+    },
+    {
+      "id": "intro-3",
+      "group": "Introductie",
+      "label": "Ge staot er nie alleen voor",
+      "text": "Vroag ut hAArie as ge vastloopt. Ik help oe in het begin; later regelen jullie het zelf."
+    },
+    {
+      "id": "intro-4",
+      "group": "Introductie",
+      "label": "De poortbel gaat!",
+      "text": "D’r staat un vrachtwagen voor de poort. Loop mar mee, dan beginnen we aan de eerste werkbon."
+    },
+    {
+      "id": "werkbon-01",
+      "group": "Werkbonnen",
+      "label": "01 · Een beschadigde schoolcomputer",
+      "text": "Een vrachtwagen brengt een beschadigde desktop. Onderzoek de pc zonder hem onder spanning te zetten."
+    },
+    {
+      "id": "werkbon-02",
+      "group": "Werkbonnen",
+      "label": "02 · Demonteer PC-001",
+      "text": "De kast is niet meer geschikt. Haal de herbruikbare onderdelen uit PC-001. Bewaar ze voor de nieuwe pc."
+    },
+    {
+      "id": "werkbon-03",
+      "group": "Werkbonnen",
+      "label": "03 · Test de onderdelen",
+      "text": "Bepaal welke onderdelen van PC-001 herbruikbaar zijn."
+    },
+    {
+      "id": "werkbon-04",
+      "group": "Werkbonnen",
+      "label": "04 · Registreer de voorraad",
+      "text": "De geteste onderdelen moeten traceerbaar in het magazijn terechtkomen."
+    },
+    {
+      "id": "werkbon-05",
+      "group": "Werkbonnen",
+      "label": "05 · Koop een geschikte behuizing",
+      "text": "Het moederbord van PC-001 heeft ATX-formaat. Koop een passende behuizing. Vergelijk de marktprijzen."
+    },
+    {
+      "id": "werkbon-06",
+      "group": "Werkbonnen",
+      "label": "06 · Bouw PC-001 opnieuw op",
+      "text": "Stel de pc samen met de eerder geteste onderdelen en de passende behuizing."
+    },
+    {
+      "id": "werkbon-07",
+      "group": "Werkbonnen",
+      "label": "07 · Installeer het systeem",
+      "text": "Maak PC-001 klaar voor hergebruik met een geschikt, schoon besturingssysteem."
+    },
+    {
+      "id": "werkbon-08",
+      "group": "Werkbonnen",
+      "label": "08 · Maak PC-001 verkoopklaar",
+      "text": "Controleer de complete pc voordat hij naar de verkoopruimte gaat."
+    },
+    {
+      "id": "werkbon-09",
+      "group": "Werkbonnen",
+      "label": "09 · Bepaal de verkoopprijs",
+      "text": "Bereken een verantwoorde prijs voor PC-001. De koper heeft maximaal 300 AA beschikbaar."
+    },
+    {
+      "id": "werkbon-10",
+      "group": "Werkbonnen",
+      "label": "10 · Telefonische bestelling",
+      "text": "Een klant heeft een computer nodig voor eenvoudig kantoorwerk en heeft maximaal 300 AA."
+    },
+    {
+      "id": "werkbon-11",
+      "group": "Werkbonnen",
+      "label": "11 · Verkoop PC-001",
+      "text": "Lever de gereviseerde pc aan de klant en verwerk de opbrengst."
+    },
+    {
+      "id": "werkbon-12",
+      "group": "Werkbonnen",
+      "label": "12 · Een nieuwe vrachtwagen arriveert",
+      "text": "De toegangspoortbel gaat. Een leverancier brengt zes afgedankte computers."
+    },
+    {
+      "id": "werkbon-13",
+      "group": "Werkbonnen",
+      "label": "13 · Sorteer de binnenkomende partij",
+      "text": "Scheid herbruikbare onderdelen en materialen. Houd de voorraad overzichtelijk."
+    },
+    {
+      "id": "werkbon-14",
+      "group": "Werkbonnen",
+      "label": "14 · Printer met papierstoring",
+      "text": "Een printer loopt vast. Los de storing veilig op en controleer of hij weer afdrukt."
+    },
+    {
+      "id": "werkbon-15",
+      "group": "Werkbonnen",
+      "label": "15 · Onderhandel met een leverancier",
+      "text": "De leverancier biedt een partij werkende onderdelen aan. Vergelijk met de markt en maak een zakelijke keuze."
+    },
+    {
+      "id": "werkbon-16",
+      "group": "Werkbonnen",
+      "label": "16 · Bouw een computer op maat",
+      "text": "Een klant wil een geteste kantoor-pc met 8 GB RAM, 512 GB SSD en netwerk. Budget 320 AA."
+    },
+    {
+      "id": "werkbon-17",
+      "group": "Werkbonnen",
+      "label": "17 · Veilig gegevens verwijderen",
+      "text": "Oude opslagschijven kunnen persoonsgegevens bevatten. Verwerk ze volgens de afgesproken procedure."
+    },
+    {
+      "id": "werkbon-18",
+      "group": "Werkbonnen",
+      "label": "18 · Garantieclaim behandelen",
+      "text": "Een klant meldt dat een eerder gekochte pc geen beeld geeft."
+    },
+    {
+      "id": "werkbon-19",
+      "group": "Werkbonnen",
+      "label": "19 · Zelfstandig een partij verwerken",
+      "text": "Verwerk vier binnengekomen computers. Maak zelf een planning, onderzoek de apparatuur en verhandel minstens 2 kg ijzer."
+    },
+    {
+      "id": "werkbon-20",
+      "group": "Werkbonnen",
+      "label": "20 · Urgente klantmelding",
+      "text": "Een klant belt: de netwerkverbinding ligt eruit en hij moet vandaag werken. Behandel deze melding naast werkbon 19. Noteer je prioriteitskeuze."
+    },
+    {
+      "id": "klaar-01",
+      "group": "Afronding",
+      "label": "Werkbon 01 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 01 is afgehandeld."
+    },
+    {
+      "id": "klaar-02",
+      "group": "Afronding",
+      "label": "Werkbon 02 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 02 is afgehandeld."
+    },
+    {
+      "id": "klaar-03",
+      "group": "Afronding",
+      "label": "Werkbon 03 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 03 is afgehandeld."
+    },
+    {
+      "id": "klaar-04",
+      "group": "Afronding",
+      "label": "Werkbon 04 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 04 is afgehandeld."
+    },
+    {
+      "id": "klaar-05",
+      "group": "Afronding",
+      "label": "Werkbon 05 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 05 is afgehandeld."
+    },
+    {
+      "id": "klaar-06",
+      "group": "Afronding",
+      "label": "Werkbon 06 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 06 is afgehandeld."
+    },
+    {
+      "id": "klaar-07",
+      "group": "Afronding",
+      "label": "Werkbon 07 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 07 is afgehandeld."
+    },
+    {
+      "id": "klaar-08",
+      "group": "Afronding",
+      "label": "Werkbon 08 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 08 is afgehandeld."
+    },
+    {
+      "id": "klaar-09",
+      "group": "Afronding",
+      "label": "Werkbon 09 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 09 is afgehandeld."
+    },
+    {
+      "id": "klaar-10",
+      "group": "Afronding",
+      "label": "Werkbon 10 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 10 is afgehandeld."
+    },
+    {
+      "id": "klaar-11",
+      "group": "Afronding",
+      "label": "Werkbon 11 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 11 is afgehandeld."
+    },
+    {
+      "id": "klaar-12",
+      "group": "Afronding",
+      "label": "Werkbon 12 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 12 is afgehandeld."
+    },
+    {
+      "id": "klaar-13",
+      "group": "Afronding",
+      "label": "Werkbon 13 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 13 is afgehandeld."
+    },
+    {
+      "id": "klaar-14",
+      "group": "Afronding",
+      "label": "Werkbon 14 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 14 is afgehandeld."
+    },
+    {
+      "id": "klaar-15",
+      "group": "Afronding",
+      "label": "Werkbon 15 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 15 is afgehandeld."
+    },
+    {
+      "id": "klaar-16",
+      "group": "Afronding",
+      "label": "Werkbon 16 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 16 is afgehandeld."
+    },
+    {
+      "id": "klaar-17",
+      "group": "Afronding",
+      "label": "Werkbon 17 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 17 is afgehandeld."
+    },
+    {
+      "id": "klaar-18",
+      "group": "Afronding",
+      "label": "Werkbon 18 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 18 is afgehandeld."
+    },
+    {
+      "id": "klaar-19",
+      "group": "Afronding",
+      "label": "Werkbon 19 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 19 is afgehandeld."
+    },
+    {
+      "id": "klaar-20",
+      "group": "Afronding",
+      "label": "Werkbon 20 afgehandeld",
+      "text": "Goed gewerkt! Werkbon 20 is afgehandeld."
+    },
+    {
+      "id": "einde",
+      "group": "Afronding",
+      "label": "Alle werkbonnen",
+      "text": "Da hedde mooi gedoan! Alle twintig de werkbonnen zijn afgehandeld."
+    },
+    {
+      "id": "goed",
+      "group": "Feedback",
+      "label": "Goed gewerkt",
+      "text": "Goed zo! Schrijf je bevindingen op en verwerk de melding in TOPdesk."
+    },
+    {
+      "id": "test",
+      "group": "Stemtest",
+      "label": "Test stem",
+      "text": "Welkom bij Twidde hAAnds. We geven oude computers een tweede kans."
+    }
+  ]
+}
